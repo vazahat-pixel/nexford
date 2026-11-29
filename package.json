@@ -5,11 +5,11 @@
   "type": "module",
   "description": "Engineering portfolio of Vazahat Qureshi: full-stack software engineer.",
   "scripts": {
-    "dev": "vite",
+    "dev": "node init && vite",
     "validate": "node scripts/validate-content.mjs",
     "seo": "node scripts/generate-seo.mjs",
     "prebuild": "npm run validate && npm run seo",
-    "build": "vite build",
+    "build": "node init && vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "check:links": "node scripts/check-links.mjs",
     "test:smoke": "playwright test",
