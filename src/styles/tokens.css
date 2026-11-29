@@ -1,0 +1,51 @@
+/*
+  Design tokens: Nexford Digital Warm White / Editorial Studio Aesthetic.
+  Hex values are the source of truth (used directly in CSS);
+  the -rgb channel twins exist so Tailwind can apply alpha (bg-surface-1/80).
+
+  Contrast notes (run `node scripts/contrast.mjs`):
+  - 100% WCAG 2.x AA verified on warm white paper (#FAF8F5).
+*/
+:root {
+  --bg: #FAF8F5;
+  --surface-1: #FFFFFF;
+  --surface-2: #F2EFEB;
+  --surface-3: #EAE6DF;
+  --border: #E5E1D8;
+  --border-strong: #D5CFBF;
+  --text: #141312;
+  --text-muted: #57544C;
+  --text-faint: #6B6659;
+  --accent: #4F46E5;
+  --accent-text: #4338CA;
+  --accent-soft: rgba(79, 70, 229, 0.08);
+  --accent-2: #0369A1;
+  --success: #15803D;
+  --warning: #B45309;
+  --grid-line: #E8E4DA;
+
+  --bg-rgb: 250 248 245;
+  --surface-1-rgb: 255 255 255;
+  --surface-2-rgb: 242 239 235;
+  --surface-3-rgb: 234 230 223;
+  --border-rgb: 229 225 216;
+  --border-strong-rgb: 213 207 191;
+  --text-rgb: 20 19 18;
+  --text-muted-rgb: 87 84 76;
+  --text-faint-rgb: 107 102 89;
+  --accent-rgb: 79 70 229;
+  --accent-text-rgb: 67 56 202;
+  --accent-2-rgb: 3 105 161;
+  --success-rgb: 21 128 61;
+  --warning-rgb: 180 83 9;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --nav-h: 68px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --shell: 1440px;
+}

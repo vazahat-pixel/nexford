@@ -1,0 +1,100 @@
+/* Clash Display (Fontshare, ITF Free Font License), self-hosted Latin subset. */
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/fonts/clash-display-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clash Display';
+  src: url('/fonts/clash-display-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Fluid type scale */
+:root {
+  --fs-hero: clamp(3rem, 8vw, 8.5rem);
+  --fs-display: clamp(2.5rem, 6vw, 5.75rem);
+  --fs-h1: clamp(2.25rem, 4.6vw, 4.25rem);
+  --fs-h2: clamp(1.75rem, 3.2vw, 3rem);
+  --fs-h3: clamp(1.25rem, 1.8vw, 1.625rem);
+  --fs-lead: clamp(1.0625rem, 1.25vw, 1.25rem);
+}
+
+.t-hero {
+  font-family: 'Clash Display', 'Geist Variable', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-hero);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.t-display {
+  font-family: 'Clash Display', 'Geist Variable', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-display);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+.t-h1 {
+  font-family: 'Clash Display', 'Geist Variable', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-h1);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.t-h2 {
+  font-family: 'Clash Display', 'Geist Variable', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: var(--fs-h2);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.t-h3 {
+  font-family: 'Geist Variable', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.t-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.t-serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.t-mono {
+  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.t-mono-sm {
+  font-family: 'Geist Mono Variable', ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose-body { max-width: 68ch; color: var(--text-muted); }
+.prose-body p + p { margin-top: 1em; }
+.prose-body strong { color: var(--text); font-weight: 600; }
+.prose-body ul { list-style: none; padding: 0; margin: 0; }
+.prose-body li { position: relative; padding-left: 1.25em; }
+.prose-body li + li { margin-top: 0.5em; }
+.prose-body li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 0.5em;
+  height: 1px;
+  background: var(--text-faint);
+}
