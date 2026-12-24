@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, FolderGit2, Compass, ExternalLink, ArrowRight, CornerDownLeft, X, Sparkles } from 'lucide-react';
+import { Search, FolderGit2, Compass, CornerDownLeft, X, Sparkles, Smartphone, Monitor } from 'lucide-react';
 import { projects } from '@/content/projects';
 import { customSolutions } from '@/content/customSolutions';
+import { apps, categoryById } from '@/content/apps';
+import { software } from '@/content/software';
 import { routes, site } from '@/content/site.config';
 import { lockScroll } from '@/lib/lenis';
 import { cn } from '@/lib/utils';
@@ -31,6 +33,14 @@ export function CommandPalette({ isOpen, onClose }) {
     (r) => r.title.toLowerCase().includes(q) || r.description?.toLowerCase().includes(q),
   );
 
+  const matchProduct = (p) =>
+    p.name.toLowerCase().includes(q) ||
+    p.tagline?.toLowerCase().includes(q) ||
+    p.summary?.toLowerCase().includes(q) ||
+    p.category?.toLowerCase().includes(q);
+  const filteredApps = apps.filter(matchProduct);
+  const filteredSoftware = software.filter(matchProduct);
+
   const filteredProjects = projects.filter(
     (p) =>
       p.name.toLowerCase().includes(q) ||
@@ -55,6 +65,28 @@ export function CommandPalette({ isOpen, onClose }) {
       subtitle: p.description,
       action: () => {
         navigate(p.path);
+        onClose();
+      },
+    })),
+    ...filteredApps.slice(0, q ? 12 : 6).map((a) => ({
+      type: 'app',
+      id: `app-${a.slug}`,
+      title: a.name,
+      subtitle: a.tagline,
+      badge: categoryById(a.category)?.label || 'App',
+      action: () => {
+        navigate(`/apps/${a.slug}`);
+        onClose();
+      },
+    })),
+    ...filteredSoftware.slice(0, q ? 10 : 4).map((w) => ({
+      type: 'web',
+      id: `web-${w.slug}`,
+      title: w.name,
+      subtitle: w.tagline,
+      badge: 'Software',
+      action: () => {
+        navigate(`/software/${w.slug}`);
         onClose();
       },
     })),
@@ -131,7 +163,7 @@ export function CommandPalette({ isOpen, onClose }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search flagship case studies & 50+ custom systems..."
+            placeholder="Search apps, software, case studies and pages..."
             className="w-full bg-transparent text-sm font-mono text-ink placeholder:text-faint focus:outline-none"
           />
           {query && (
@@ -152,7 +184,7 @@ export function CommandPalette({ isOpen, onClose }) {
         <div className="overflow-y-auto p-2 divide-y divide-line/30">
           {allItems.length === 0 ? (
             <div className="p-8 text-center text-xs font-mono text-faint">
-              No matching pages, flagship systems, or custom solutions found for "{query}".
+              Nothing found for "{query}". Try taxi, grocery, ERP or CRM.
             </div>
           ) : (
             allItems.map((item, idx) => {
@@ -172,14 +204,20 @@ export function CommandPalette({ isOpen, onClose }) {
                     <div
                       className={cn(
                         'w-7 h-7 rounded-md flex items-center justify-center shrink-0 text-xs',
-                        item.type === 'flagship'
+                        item.type === 'flagship' || item.type === 'app'
                           ? 'bg-accent/10 text-accent-text'
+                          : item.type === 'web'
+                          ? 'bg-teal-500/10 text-accent-2'
                           : item.type === 'customSolution'
                           ? 'bg-amber-500/10 text-amber-400'
                           : 'bg-sky-500/10 text-accent-2',
                       )}
                     >
-                      {item.type === 'flagship' ? (
+                      {item.type === 'app' ? (
+                        <Smartphone className="w-3.5 h-3.5" />
+                      ) : item.type === 'web' ? (
+                        <Monitor className="w-3.5 h-3.5" />
+                      ) : item.type === 'flagship' ? (
                         <FolderGit2 className="w-3.5 h-3.5" />
                       ) : item.type === 'customSolution' ? (
                         <Sparkles className="w-3.5 h-3.5" />
@@ -217,7 +255,7 @@ export function CommandPalette({ isOpen, onClose }) {
             <span>↑↓ Navigate</span>
             <span>↵ Select</span>
           </div>
-          <span>Nexford Digital 50+ Systems Directory</span>
+          <span>{site.name} · {apps.length} apps · {software.length} systems</span>
         </div>
       </div>
     </div>

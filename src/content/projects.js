@@ -330,7 +330,7 @@ export const projects = [
   },
 
   {
-    slug: 'rydox',
+    slug: 'nexford-super-app',
     name: 'Nexford Super-App & Mobility',
     clientName: null,
     clientNamePublic: false,
@@ -512,12 +512,11 @@ export const projects = [
   },
 
   {
-    slug: 'netflix-clone',
-    name: 'Nexford Media & OTT Streaming',
+    slug: 'nexford-stream',
+    name: 'Nexford Stream OTT UI',
     clientName: null,
     clientNamePublic: true,
-    publicDescriptor: 'Educational streaming UI clone',
-    disclaimer: 'Educational clone, not affiliated with Netflix.',
+    publicDescriptor: 'Streaming app interface: browse rows, featured banner and title pages',
     category: ['Frontend', 'Streaming UI'],
     featured: false,
     rank: 10,
@@ -534,7 +533,7 @@ export const projects = [
     gallery: [],
     metrics: [],
     sections: {
-      overview: { body: ['A frontend-only streaming UI clone built to practise layout, horizontal content rows and media-heavy interfaces. It is an educational project and is not affiliated with Netflix.'] },
+      overview: { body: ['A frontend-only OTT streaming interface built as a UI study: a featured banner, horizontal content rows, title detail pages and media-heavy layouts. It has no backend or video licensing; it shows how Nexford approaches streaming-style products.'] },
     },
     diagrams: [],
   },

@@ -1,149 +1,109 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, Terminal, ShieldCheck, MessageCircle, Phone, Mail } from 'lucide-react';
-import { site, routes } from '@/content/site.config';
-import { customSolutions } from '@/content/customSolutions';
+import { ArrowUp, MessageCircle, Phone, Mail, ShieldCheck } from 'lucide-react';
+import { site, founder } from '@/content/site.config';
+import { apps } from '@/content/apps';
+import { software } from '@/content/software';
+import { FounderMonogram } from '@/components/brand/Founder';
 import { scrollToTop } from '@/lib/lenis';
+
+const COLUMNS = [
+  {
+    title: 'Work',
+    links: [
+      ['/apps', `Mobile apps (${apps.length})`],
+      ['/software', `Websites & software (${software.length})`],
+      ['/projects', 'Case studies'],
+      ['/systems', 'Systems showroom'],
+      ['/architecture', 'Architecture'],
+    ],
+  },
+  {
+    title: 'Studio',
+    links: [
+      ['/company', 'Company & legal'],
+      ['/about', 'About'],
+      ['/resume', 'Studio overview'],
+      ['/lab', 'UI lab'],
+      ['/contact', 'Contact'],
+    ],
+  },
+];
 
 export function Footer() {
   const [time, setTime] = useState('');
-
-  const whatsappUrl = `https://wa.me/919179900000?text=${encodeURIComponent(
-    'Hi Nexford Digital team, I would like to discuss a custom software engineering project.',
-  )}`;
+  const first = founder.name.split(' ')[0];
+  const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi ${first}, I would like to discuss a project with Nexford Digital.`)}`;
 
   useEffect(() => {
-    const updateTime = () => {
-      try {
-        const now = new Date();
-        const formatted = new Intl.DateTimeFormat('en-IN', {
-          timeZone: site.location.timezone || 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-          hour12: false,
-        }).format(now);
-        setTime(formatted);
-      } catch {
-        setTime('');
-      }
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
+    const fmt = new Intl.DateTimeFormat('en-IN', { timeZone: site.location.timezone, hour: '2-digit', minute: '2-digit', hour12: true });
+    const tick = () => setTime(fmt.format(new Date()));
+    tick();
+    const id = setInterval(tick, 30_000);
+    return () => clearInterval(id);
   }, []);
 
   return (
-    <footer data-site-footer className="border-t border-line bg-surface-2/70 relative mt-24">
+    <footer data-site-footer className="border-t border-line bg-surface-2/70 relative">
       <div className="shell py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-line">
-          {/* Col 1: Bio / Positioning */}
-          <div className="md:col-span-2 space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-line">
+          <div className="md:col-span-6 space-y-5">
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-surface-1 border border-line flex items-center justify-center font-mono font-bold text-accent-text text-xs shadow-xs">
-                NX
+              <div className="w-8 h-8 rounded-lg bg-[#121110] text-white flex items-center justify-center font-display font-bold text-sm relative overflow-hidden">
+                <span className="absolute inset-0 bg-gradient-to-br from-[#F97316]/70 via-transparent to-[#0E6E86]/60" />
+                <span className="relative">N</span>
               </div>
               <span className="font-bold text-ink text-base">{site.name}</span>
             </div>
-            <p className="text-sm text-muted max-w-md leading-relaxed">
-              {site.positioning}
-            </p>
+            <p className="text-sm text-muted max-w-md leading-relaxed">{site.positioning}</p>
 
-            {/* Fast Contact Action Chips */}
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#25D366] text-white text-xs font-mono font-semibold shadow-xs hover:brightness-105"
-              >
-                <MessageCircle className="w-3.5 h-3.5 fill-current" />
-                <span>WhatsApp Us</span>
-              </a>
-
-              <a
-                href={`tel:${site.phone.replace(/[^0-9+]/g, '')}`}
-                className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-1 hover:bg-surface-3 border border-line text-xs font-mono text-ink shadow-xs"
-              >
-                <Phone className="w-3.5 h-3.5 text-accent-text" />
-                <span>{site.phone}</span>
-              </a>
-
-              <a
-                href={`mailto:${site.email}`}
-                className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-1 hover:bg-surface-3 border border-line text-xs font-mono text-ink shadow-xs"
-              >
-                <Mail className="w-3.5 h-3.5 text-accent-2" />
-                <span>{site.email}</span>
-              </a>
-            </div>
-
-            <div className="flex items-center gap-4 text-xs font-mono text-faint pt-2">
-              <span className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse-dot" />
-                <span>Indore, IN (IST): {time || '18:15:00'}</span>
+            <Link to="/company" className="group inline-flex items-center gap-3 rounded-2xl border border-line bg-surface-1 pr-4 pl-1.5 py-1.5 hover:border-line-strong transition-colors">
+              <FounderMonogram size={40} />
+              <span>
+                <span className="block text-sm font-semibold text-ink group-hover:text-accent-text transition-colors">{founder.name}</span>
+                <span className="block text-[11px] text-faint">{founder.title} · {founder.craft}</span>
               </span>
-              <span>•</span>
-              <span>{customSolutions.length}+ Systems Cataloged</span>
+            </Link>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <a href={whatsappUrl} target="_blank" rel="noreferrer" className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#128C4A] text-white text-xs font-semibold">
+                <MessageCircle className="w-3.5 h-3.5" /> WhatsApp {first}
+              </a>
+              <a href={`tel:${site.phone.replace(/[^0-9+]/g, '')}`} className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-1 border border-line text-xs font-mono text-ink">
+                <Phone className="w-3.5 h-3.5 text-accent-text" /> {site.phone}
+              </a>
+              <a href={`mailto:${site.email}`} className="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-1 border border-line text-xs font-mono text-ink">
+                <Mail className="w-3.5 h-3.5 text-accent-2" /> {site.email}
+              </a>
+            </div>
+
+            <div className="flex items-center gap-2 text-xs font-mono text-faint">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse-dot" />
+              {site.location.city}, {site.location.country} · {time} {site.location.tzLabel} · {site.availability}
             </div>
           </div>
 
-          {/* Col 2: Navigation */}
-          <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-ink mb-4 font-bold">
-              Index
-            </h4>
-            <ul className="space-y-2 text-xs font-mono">
-              {routes.slice(0, 5).map((r) => (
-                <li key={r.path}>
-                  <Link
-                    to={r.path}
-                    className="text-muted hover:text-accent-text transition-colors"
-                  >
-                    {r.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Col 3: Architecture & Extras */}
-          <div>
-            <h4 className="text-xs font-mono uppercase tracking-wider text-ink mb-4 font-bold">
-              Explore Systems
-            </h4>
-            <ul className="space-y-2 text-xs font-mono">
-              {routes.slice(5).map((r) => (
-                <li key={r.path}>
-                  <Link
-                    to={r.path}
-                    className="text-muted hover:text-accent-text transition-colors"
-                  >
-                    {r.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {COLUMNS.map((col) => (
+            <div key={col.title} className="md:col-span-3">
+              <h4 className="text-xs font-mono uppercase tracking-wider text-ink mb-4 font-bold">{col.title}</h4>
+              <ul className="space-y-2.5 text-sm">
+                {col.links.map(([to, label]) => (
+                  <li key={to}><Link to={to} className="text-muted hover:text-accent-text transition-colors">{label}</Link></li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-faint">
-          <div>
-            © {new Date().getFullYear()} {site.name}. All enterprise software architectures engineered for production scale.
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-faint">
+          <div className="text-center sm:text-left">
+            © {new Date().getFullYear()} {site.name}. Founded and run by {founder.name}.
+            <span className="block sm:inline sm:ml-2">Demo screens use sample data.</span>
           </div>
-
           <div className="flex items-center gap-4">
-            <span>React 18 · Vite · GSAP · Lenis · Three.js</span>
-            <button
-              onClick={scrollToTop}
-              className="btn-tactile flex items-center gap-1 text-muted hover:text-ink transition-colors cursor-pointer"
-              title="Back to top"
-              type="button"
-            >
-              <span>TOP</span>
-              <ArrowUp className="w-3.5 h-3.5" />
+            <Link to="/company" className="inline-flex items-center gap-1.5 hover:text-ink transition-colors"><ShieldCheck className="w-3.5 h-3.5" /> Legal & documents</Link>
+            <button onClick={scrollToTop} className="btn-tactile flex items-center gap-1 text-muted hover:text-ink transition-colors" title="Back to top" type="button">
+              Top <ArrowUp className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>

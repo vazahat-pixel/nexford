@@ -19,7 +19,7 @@ export function ContactPage() {
     message: '',
   });
 
-  const whatsappUrl = `https://wa.me/919179900000?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
     'Hi Nexford Digital team, I would like to schedule a call to discuss an enterprise engineering project.',
   )}`;
 

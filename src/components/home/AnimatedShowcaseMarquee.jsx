@@ -24,7 +24,7 @@ const showcaseScreens = [
     title: 'Nexford Super-App & Mobility',
     tag: 'Fleet & Dispatch',
     image: '/assets/projects/nexford-mobility.jpg',
-    slug: 'rydox',
+    slug: 'nexford-super-app',
     caption: 'Real-time GPS taxi matching radar, driver acceptance ringtone push & trip telemetry.',
     accent: 'from-emerald-500/20 to-teal-500/10',
   },

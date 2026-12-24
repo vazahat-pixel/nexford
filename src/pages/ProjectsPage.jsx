@@ -260,7 +260,7 @@ export function ProjectsPage() {
                       </Link>
 
                       <a
-                        href={`https://wa.me/919179900000?text=${encodeURIComponent(`Hi Nexford Digital team, I'd like a quote & timeline for ${sol.code}: ${sol.title}.`)}`}
+                        href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi Nexford Digital team, I'd like a quote & timeline for ${sol.code}: ${sol.title}.`)}`}
                         target="_blank"
                         rel="noreferrer"
                         className="btn-tactile p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-xs"

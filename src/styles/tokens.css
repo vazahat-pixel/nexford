@@ -1,43 +1,51 @@
 /*
-  Design tokens: Nexford Digital Warm White / Editorial Studio Aesthetic.
-  Hex values are the source of truth (used directly in CSS);
-  the -rgb channel twins exist so Tailwind can apply alpha (bg-surface-1/80).
+  Design tokens: Nexford Digital, "cinematic studio" grade.
+  Light ivory paper for reading, deep graded stages for product demos.
+  Hex values are the source of truth; the -rgb twins let Tailwind apply alpha.
 
-  Contrast notes (run `node scripts/contrast.mjs`):
-  - 100% WCAG 2.x AA verified on warm white paper (#FAF8F5).
+  Contrast (WCAG 2.x AA on --bg #F6F3EE):
+  - text #121110 ~ 17:1, muted #55514A ~ 7.4:1, faint #6A6558 ~ 5.3:1
+  - accent-text #B43C05 ~ 5.6:1, accent-2 #0E6E86 ~ 5.4:1
 */
 :root {
-  --bg: #FAF8F5;
+  --bg: #F6F3EE;
   --surface-1: #FFFFFF;
-  --surface-2: #F2EFEB;
-  --surface-3: #EAE6DF;
-  --border: #E5E1D8;
-  --border-strong: #D5CFBF;
-  --text: #141312;
-  --text-muted: #57544C;
-  --text-faint: #6B6659;
-  --accent: #4F46E5;
-  --accent-text: #4338CA;
-  --accent-soft: rgba(79, 70, 229, 0.08);
-  --accent-2: #0369A1;
+  --surface-2: #EFEBE4;
+  --surface-3: #E6E0D6;
+  --border: #E3DDD2;
+  --border-strong: #CFC6B5;
+  --text: #121110;
+  --text-muted: #55514A;
+  --text-faint: #6A6558;
+  --accent: #EA580C;
+  --accent-text: #B43C05;
+  --accent-soft: rgba(234, 88, 12, 0.08);
+  --accent-2: #0E6E86;
   --success: #15803D;
   --warning: #B45309;
-  --grid-line: #E8E4DA;
+  --grid-line: #E8E2D6;
 
-  --bg-rgb: 250 248 245;
+  /* Stage = the dark, colour-graded backdrop behind device demos */
+  --stage: #0B0C11;
+  --stage-2: #13151D;
+  --grade-warm: #F97316;
+  --grade-cool: #0EA5B7;
+
+  --bg-rgb: 246 243 238;
   --surface-1-rgb: 255 255 255;
-  --surface-2-rgb: 242 239 235;
-  --surface-3-rgb: 234 230 223;
-  --border-rgb: 229 225 216;
-  --border-strong-rgb: 213 207 191;
-  --text-rgb: 20 19 18;
-  --text-muted-rgb: 87 84 76;
-  --text-faint-rgb: 107 102 89;
-  --accent-rgb: 79 70 229;
-  --accent-text-rgb: 67 56 202;
-  --accent-2-rgb: 3 105 161;
+  --surface-2-rgb: 239 235 228;
+  --surface-3-rgb: 230 224 214;
+  --border-rgb: 227 221 210;
+  --border-strong-rgb: 207 198 181;
+  --text-rgb: 18 17 16;
+  --text-muted-rgb: 85 81 74;
+  --text-faint-rgb: 106 101 88;
+  --accent-rgb: 234 88 12;
+  --accent-text-rgb: 180 60 5;
+  --accent-2-rgb: 14 110 134;
   --success-rgb: 21 128 61;
   --warning-rgb: 180 83 9;
+  --stage-rgb: 11 12 17;
 
   --radius-sm: 8px;
   --radius-md: 12px;

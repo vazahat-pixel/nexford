@@ -2,9 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ShieldCheck, Cpu, Zap, Database, GitBranch, Terminal, Award, CheckCircle2, MessageCircle } from 'lucide-react';
 import { ScrollReveal } from '@/components/motion/ScrollReveal';
+import { site } from '@/content/site.config';
 
 export function HomeWhyNexford() {
-  const whatsappUrl = `https://wa.me/919179900000?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
     'Hi Nexford Digital team, I would like to schedule an engineering consultation for an upcoming enterprise project.',
   )}`;
 
@@ -121,7 +122,7 @@ export function HomeWhyNexford() {
             </a>
 
             <a
-              href="tel:+919179900000"
+              href={`tel:+${site.whatsapp}`}
               className="btn-tactile inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-1 hover:bg-surface-2 border border-line text-xs sm:text-sm font-mono text-ink font-medium shadow-xs"
             >
               <span>Call: +91 91799 00000</span>

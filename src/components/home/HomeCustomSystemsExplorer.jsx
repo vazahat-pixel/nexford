@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Sparkles, ArrowRight, MessageCircle, Clock, CheckCircle2, ChevronRight, Layers } from 'lucide-react';
 import { customSolutions, solutionCategories } from '@/content/customSolutions';
 import { Tag } from '@/components/ui/Tag';
+import { site } from '@/content/site.config';
 
 export function HomeCustomSystemsExplorer() {
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -96,7 +97,7 @@ export function HomeCustomSystemsExplorer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
             {displayedSystems.map((item) => {
-              const whatsappQuoteUrl = `https://wa.me/919179900000?text=${encodeURIComponent(
+              const whatsappQuoteUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
                 `Hi Nexford Digital team, I want to inquire about engineering ${item.code}: ${item.title}. Can you share architecture blueprints and timelines?`,
               )}`;
 

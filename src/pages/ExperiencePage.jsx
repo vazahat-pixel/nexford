@@ -16,7 +16,7 @@ export function ExperiencePage() {
         'Architecting and implementing mission-critical MERN backends, real-time dispatch systems, and transactional enterprise software for Indian business clients.',
       deliverables: [
         'Built full-stack GST Billing ERP with multi-branch company setup, HSN-wise tax computation, inventory ledgers, and party balance aging.',
-        'Architected and integrated the multi-module Education vertical inside the RYDOX Super-App (Course player, DRM watermark, AdMob SSV, teacher ledger).',
+        'Architected and integrated the multi-module Education vertical inside the Nexford Super-App (Course player, DRM watermark, AdMob SSV, teacher ledger).',
         'Implemented real-time geolocation matching and driver dispatch pipelines using Socket.IO and geospatial MongoDB indexing.',
         'Engineered webhook verification with replay protection to prevent double credits or missed transactions.',
       ],
@@ -28,7 +28,7 @@ export function ExperiencePage() {
       organization: 'Commercial & E-Commerce Projects',
       location: 'Indore, MP (India)',
       summary:
-        'Developed tailored digital commerce, dealer inventory, and specialized enterprise systems including Mithilakart and Seafood procurement platforms.',
+        'Developed tailored digital commerce, dealer inventory, and specialized enterprise systems including a multi-vendor marketplace and seafood procurement platforms.',
       deliverables: [
         'Engineered multi-vendor commerce catalogs with dynamic variant pricing, cart synchronizations, and secure checkout.',
         'Created responsive admin portals with role-based permission controls and live sales telemetry.',

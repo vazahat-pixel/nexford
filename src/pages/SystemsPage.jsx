@@ -50,7 +50,7 @@ export function SystemsPage() {
       accent: 'accent-2',
       description:
         'Architected a unified multi-vertical platform hosting Taxi, Food, Commerce, and Education with shared authentication, permissions, and wallet balance.',
-      projectLink: '/projects/rydox',
+      projectLink: '/projects/nexford-super-app',
       projectName: 'Nexford Super-App',
       highlights: [
         'Single user identity (FoodUser) and seller profile across all business verticals',
@@ -72,7 +72,7 @@ export function SystemsPage() {
       accent: 'emerald',
       description:
         'High-concurrency geolocation tracking and driver allocation engine utilizing Socket.IO rooms, Redis adapters, and spatial MongoDB queries.',
-      projectLink: '/projects/rydox',
+      projectLink: '/projects/nexford-super-app',
       projectName: 'Nexford Mobility',
       highlights: [
         'Radius-based driver matching with fallback radius expansion ($nearSphere)',

@@ -35,8 +35,8 @@ export function SkillsPage() {
         { name: 'Real-Time WebSockets', level: 'Advanced', note: 'Socket.IO rooms, Redis adapter clustering' },
         { name: 'Webhook Pipelines', level: 'Expert', note: 'HMAC signature verification, replay guards' },
       ],
-      projectSlug: 'rydox',
-      projectName: 'RYDOX Backend',
+      projectSlug: 'nexford-super-app',
+      projectName: 'Nexford Super-App Backend',
     },
     {
       title: 'Database & Data Modeling',
@@ -63,8 +63,8 @@ export function SkillsPage() {
         { name: 'FCM Push Notifications', level: 'Advanced', note: 'Firebase Admin HTTP v1 push notifications' },
         { name: 'Cloudinary Pipeline', level: 'Advanced', note: 'WebP transcoding, responsive image delivery' },
       ],
-      projectSlug: 'rydox',
-      projectName: 'RYDOX Security',
+      projectSlug: 'nexford-super-app',
+      projectName: 'Nexford Super-App Security',
     },
   ];
 
