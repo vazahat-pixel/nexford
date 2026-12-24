@@ -3,6 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { routes, site } from '../src/content/site.config.js';
 import { projects } from '../src/content/projects.js';
+import { apps } from '../src/content/apps.js';
+import { software } from '../src/content/software.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,6 +18,8 @@ const origin = site.siteUrl && !site.siteUrl.includes('TODO') ? site.siteUrl : '
 const allUrls = [
   ...routes.map((r) => `${origin}${r.path}`),
   ...projects.map((p) => `${origin}/projects/${p.slug}`),
+  ...apps.map((a) => `${origin}/apps/${a.slug}`),
+  ...software.map((w) => `${origin}/software/${w.slug}`),
 ];
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -2,16 +2,17 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, X, Command, MessageCircle, Phone, ArrowUpRight, Sparkles } from 'lucide-react';
-import { site, navLinks } from '@/content/site.config';
+import { site, navLinks, founder } from '@/content/site.config';
 import { cn } from '@/lib/utils';
 
 export function Navbar({ onOpenPalette }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
-  const whatsappUrl = `https://wa.me/919179900000?text=${encodeURIComponent(
-    'Hi Nexford Digital team, I would like to discuss a custom software engineering project.',
+  const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+    `Hi ${founder.name.split(' ')[0]}, I would like to discuss an app / software project with Nexford Digital.`,
   )}`;
+  const isActive = (to) => location.pathname === to || (to !== '/' && location.pathname.startsWith(`${to}/`));
 
   return (
     <header
@@ -26,8 +27,9 @@ export function Navbar({ onOpenPalette }) {
           aria-label={`${site.name} Home`}
         >
           <div className="relative">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-700 to-accent text-white flex items-center justify-center font-mono font-bold text-xs shadow-md shadow-accent/20 border border-white/20 group-hover:scale-105 transition-transform">
-              NX
+            <div className="w-9 h-9 rounded-xl bg-[#121110] text-white flex items-center justify-center font-display font-bold text-sm shadow-md shadow-orange-600/20 border border-white/10 group-hover:scale-105 transition-transform overflow-hidden relative">
+              <span className="absolute inset-0 bg-gradient-to-br from-[#F97316]/70 via-transparent to-[#0E6E86]/60" />
+              <span className="relative">N</span>
             </div>
             <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white ring-1 ring-emerald-400/40 animate-pulse" />
           </div>
@@ -36,9 +38,8 @@ export function Navbar({ onOpenPalette }) {
               {site.name}
             </span>
             <span className="text-[10px] font-mono text-faint tracking-wider uppercase mt-1 flex items-center gap-1">
-              <span>DIGITAL STUDIO</span>
-              <span className="text-accent-text">·</span>
-              <span className="text-accent-text font-semibold">50+ SYSTEMS</span>
+              <span>by</span>
+              <span className="text-accent-text font-semibold">{founder.name}</span>
             </span>
           </div>
         </Link>
@@ -46,19 +47,19 @@ export function Navbar({ onOpenPalette }) {
         {/* Desktop Nav Links with Animated Active Indicator Pill */}
         <nav className="hidden md:flex items-center gap-1 lg:gap-1.5 p-1 rounded-xl bg-surface-1/60 border border-line/60 backdrop-blur-md" aria-label="Main navigation">
           {navLinks.map((item) => {
-            const isActive = location.pathname === item.to || (item.to !== '/' && location.pathname.startsWith(item.to));
+            const active = isActive(item.to);
             return (
               <Link
                 key={item.to}
                 to={item.to}
                 className={cn(
                   'relative px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-colors z-10',
-                  isActive
+                  active
                     ? 'text-ink font-semibold'
                     : 'text-muted hover:text-ink',
                 )}
               >
-                {isActive && (
+                {active && (
                   <motion.span
                     layoutId="navbar-active-pill"
                     className="absolute inset-0 rounded-lg bg-surface-1 border border-line shadow-xs -z-10"
@@ -79,21 +80,21 @@ export function Navbar({ onOpenPalette }) {
             target="_blank"
             rel="noreferrer"
             className="btn-tactile btn-shimmer hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-mono font-semibold shadow-md shadow-emerald-600/20 transition-all"
-            title="Chat instantly on WhatsApp with our Lead Engineers"
+            title={`Chat on WhatsApp with ${founder.name}`}
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
             </span>
             <MessageCircle className="w-3.5 h-3.5 fill-current" />
-            <span>WhatsApp Direct</span>
+            <span>WhatsApp</span>
           </a>
 
           {/* Command Palette Trigger */}
           <button
             onClick={onOpenPalette}
             className="btn-tactile flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-surface-1 hover:bg-surface-2 border border-line hover:border-line-strong text-muted hover:text-ink text-xs font-mono transition-all shadow-xs"
-            title="Search projects & 50+ systems (Cmd+K)"
+            title="Search apps, software and pages (Ctrl+K)"
             type="button"
           >
             <Command className="w-3.5 h-3.5 text-accent-text" />
@@ -126,7 +127,7 @@ export function Navbar({ onOpenPalette }) {
                 onClick={() => setMobileOpen(false)}
                 className={cn(
                   'px-4 py-2.5 rounded-lg text-sm font-mono transition-colors',
-                  location.pathname === item.to
+                  isActive(item.to)
                     ? 'bg-accent/10 text-accent-text font-semibold border border-accent/20'
                     : 'text-muted hover:text-ink hover:bg-surface-2',
                 )}
@@ -146,8 +147,8 @@ export function Navbar({ onOpenPalette }) {
                 <span>Chat on WhatsApp</span>
               </a>
               <div className="flex items-center justify-between text-xs font-mono text-faint px-1 pt-1">
-                <span>{site.name}</span>
-                <span className="text-emerald-600 font-medium">● Available for Projects</span>
+                <span>Led by {founder.name}</span>
+                <span className="text-emerald-600 font-medium">● {site.availability}</span>
               </div>
             </div>
           </nav>

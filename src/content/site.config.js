@@ -7,16 +7,15 @@ export const site = {
   name: 'Nexford Digital',
   shortName: 'Nexford',
   founder: 'Vazahat Qureshi',
-  role: 'Full-Stack Software Engineering & Product Agency',
-  tagline: 'Enterprise Full-Stack Software Engineering & Digital Products',
-  eyebrow: 'Nexford Digital · Enterprise Systems & Product Engineering Studio',
+  role: 'Mobile App & Software Development Studio',
+  tagline: 'Mobile apps, websites and business software',
+  eyebrow: 'Nexford Digital · App & software studio · Indore, India',
 
   positioning:
-    'Nexford Digital engineers business-critical enterprise platforms, transactional ERPs, high-throughput commerce engines, and custom multi-panel SaaS architectures.',
-  heroStatement: 'We engineer the digital systems that power market leaders.',
-  heroAlt: 'Nexford Digital builds high-performance custom enterprise software.',
+    'Nexford Digital builds Android and iOS apps, websites and business software for local businesses, pan-India brands and international clients. Founded and led by Vazahat Qureshi.',
+  heroStatement: 'Apps and software that run real businesses.',
   support:
-    'From GST billing ERPs and real-time mobility platforms to multi-vendor commerce and AI-powered workflows, we architect, build, and deploy mission-critical systems with speed, scale, and uncompromising quality.',
+    'Taxi and porter apps, 10-minute grocery, food delivery, billing ERPs, CRMs and admin panels. Designed, built, launched and supported by one accountable team.',
 
   location: {
     country: 'India',
@@ -25,20 +24,15 @@ export const site = {
     tzLabel: 'IST',
   },
 
-  availability: 'Available for New Enterprise Projects & Dedicated Engagements',
+  availability: 'Taking new projects for Q1 2027',
+  // TODO_CONFIRM: replace with the real business email, phone and WhatsApp number before going live.
   email: 'contact@nexforddigital.com',
   phone: '+91 91799 00000',
+  whatsapp: '919179900000',
   linkedin: 'https://linkedin.com/company/nexford-digital',
   github: 'https://github.com/nexford-digital',
 
   siteUrl: 'https://nexforddigital.com',
-
-  stats: {
-    customSystemsCount: '50+',
-    productionModulesCount: '120+',
-    deliverySpeed: '2-4 Weeks MVP',
-    reliability: '99.99% Architecture SLA',
-  },
 
   education: {
     degree: 'B.Tech, Computer Science & Engineering',
@@ -47,47 +41,69 @@ export const site = {
     completed: '2025',
   },
 
-  workflowStatement: 'Spec-driven architecture, autonomous AI acceleration, and zero-compromise engineering audit.',
+  workflowStatement: 'One accountable lead, weekly demos, and code you own.',
+};
+
+/** The founder is the face of the studio: shown in the hero, footer, product pages and Company page. */
+export const founder = {
+  name: 'Vazahat Qureshi',
+  initials: 'VQ',
+  title: 'Founder & Director',
+  // Kept deliberately low-key: shown in small type, never as a headline.
+  craft: 'Senior Software Engineer',
+  city: 'Indore, India',
+  short: 'Founded and led by Vazahat Qureshi',
+  bio: [
+    'Vazahat Qureshi founded Nexford Digital and runs it end to end: the first call, the scope and quote, the architecture, the build and the support after launch.',
+    'Clients deal with him directly. There is no hand-off to an account manager and no outsourcing chain, so decisions are quick and someone senior is always accountable.',
+  ],
+  handles: [
+    'Discovery calls and scope',
+    'Fixed quotes and timelines',
+    'System design and architecture',
+    'Code review on every release',
+    'Play Store and App Store launches',
+    'Support and scaling after launch',
+  ],
+  quote: 'Every product we ship has my name on it. That is the promise.',
 };
 
 export const coreStack = [
-  'React 18 / 19',
+  'React Native',
+  'React 18',
   'Vite',
   'Tailwind CSS',
-  'Node.js (ESM)',
+  'Node.js',
   'Express.js',
   'MongoDB',
-  'Mongoose 8',
   'Socket.IO & Redis',
-  'BullMQ Queues',
-  'REST APIs & Microservices',
-  'Razorpay & Payment Gateways',
-  'JWT & RBAC Security',
-  'Three.js & Canvas',
-  'GSAP & Lenis',
-  'Cloudinary & S3 Storage',
-  'Firebase FCM v1',
-  'Playwright Automated QA',
+  'BullMQ queues',
+  'Firebase FCM',
+  'Razorpay & UPI',
+  'Google Maps SDK',
+  'JWT & role-based access',
+  'Cloudinary & S3',
+  'Playwright QA',
 ];
 
 export const navLinks = [
-  { to: '/projects', label: 'Projects & 50+ Systems' },
-  { to: '/systems', label: 'Systems Showroom' },
-  { to: '/architecture', label: 'Architecture' },
-  { to: '/about', label: 'About Agency' },
-  { to: '/lab', label: 'UI Lab' },
-  { to: '/contact', label: 'Hire Agency' },
+  { to: '/apps', label: 'Mobile Apps' },
+  { to: '/software', label: 'Websites & Software' },
+  { to: '/projects', label: 'Case Studies' },
+  { to: '/company', label: 'Company' },
+  { to: '/contact', label: 'Contact' },
 ];
 
 export const routes = [
-  { path: '/', title: 'Home', description: 'Nexford Digital: Enterprise systems, selected flagship work, and architectural capabilities.' },
-  { path: '/projects', title: 'Projects & 50+ Systems', description: 'Searchable flagship case studies and comprehensive directory of 50+ custom enterprise systems.' },
-  { path: '/systems', title: 'Systems Showroom', description: 'Interactive showroom of the enterprise architectures we build: ERP, Super-Apps, Dispatch, and Media.' },
-  { path: '/architecture', title: 'Architecture & ADRs', description: 'Real system design records, concurrency guards, and data pipelines.' },
-  { path: '/about', title: 'About Agency', description: 'Engineering team profile, methodology, and core technology stack.' },
-  { path: '/experience', title: 'Experience', description: 'Track record of delivered platforms and business milestones.' },
-  { path: '/skills', title: 'Capabilities Matrix', description: 'Comprehensive domain capabilities and engineering frameworks.' },
-  { path: '/lab', title: 'UI & 3D Lab', description: 'Tactile experiments: 3D node networks, motion physics, and tactile UI components.' },
-  { path: '/resume', title: 'Agency Overview', description: 'High-density printable agency capability overview and track record.' },
-  { path: '/contact', title: 'Contact Nexford', description: 'Start an inquiry for custom enterprise software development.' },
+  { path: '/', title: 'Home', description: 'Nexford Digital: mobile apps, websites and business software, founded and led by Vazahat Qureshi.' },
+  { path: '/apps', title: 'Mobile Apps', description: '40 Android and iOS apps: taxi, porter, quick commerce, food, services, payments, education and more.' },
+  { path: '/software', title: 'Websites & Software', description: 'ERPs, CRMs, admin panels, e-commerce sites, LMS and HRMS built by Nexford Digital.' },
+  { path: '/projects', title: 'Case Studies', description: 'Detailed case studies of delivered platforms and a directory of custom systems.' },
+  { path: '/company', title: 'Company & Legal', description: 'Founder, registration details, government documents and engagement terms.' },
+  { path: '/contact', title: 'Contact', description: 'Start a project with Nexford Digital.' },
+  { path: '/systems', title: 'Systems Showroom', description: 'Interactive showroom of the architectures we build.' },
+  { path: '/architecture', title: 'Architecture', description: 'System design records and data pipelines.' },
+  { path: '/about', title: 'About', description: 'Team profile, methodology and technology stack.' },
+  { path: '/lab', title: 'UI Lab', description: 'Motion and interface experiments.' },
+  { path: '/resume', title: 'Studio Overview', description: 'Printable capability overview.' },
 ];

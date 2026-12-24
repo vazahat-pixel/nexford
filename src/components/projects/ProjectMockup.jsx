@@ -101,7 +101,7 @@ export function ProjectMockup({ mockup, src, alt, className }) {
         <div className="grid grid-cols-2 gap-4 py-4 border-b border-line text-[11px]">
           <div>
             <div className="text-faint uppercase tracking-wider mb-1">Billed To</div>
-            <div className="text-ink font-sans font-medium">Laxmi Textiles Pvt Ltd</div>
+            <div className="text-ink font-sans font-medium">Sample Fabrics Pvt Ltd</div>
             <div className="text-faint">GSTIN: 23AABCL1234F1Z8 • Indore, MP</div>
           </div>
           <div className="text-right">

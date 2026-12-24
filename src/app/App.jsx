@@ -22,6 +22,10 @@ import { LabPage } from '@/pages/LabPage';
 import { ResumePage } from '@/pages/ResumePage';
 import { ContactPage } from '@/pages/ContactPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { AppsPage } from '@/pages/AppsPage';
+import { SoftwarePage } from '@/pages/SoftwarePage';
+import { ProductPage } from '@/pages/ProductPage';
+import { CompanyPage } from '@/pages/CompanyPage';
 
 export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -84,6 +88,11 @@ export default function App() {
           >
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
+              <Route path="/apps" element={<AppsPage />} />
+              <Route path="/apps/:slug" element={<ProductPage kind="app" />} />
+              <Route path="/software" element={<SoftwarePage />} />
+              <Route path="/software/:slug" element={<ProductPage kind="web" />} />
+              <Route path="/company" element={<CompanyPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/projects/:slug" element={<ProjectDetailPage />} />

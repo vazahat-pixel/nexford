@@ -28,8 +28,8 @@
   }
 
   ::selection {
-    background: rgba(79, 70, 229, 0.2);
-    color: #141312;
+    background: rgba(234, 88, 12, 0.2);
+    color: #121110;
   }
 
   :focus { outline: none; }
@@ -78,8 +78,8 @@
 
   .glass-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(79, 70, 229, 0.3);
-    box-shadow: 0 20px 45px -10px rgba(79, 70, 229, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    border-color: rgba(234, 88, 12, 0.3);
+    box-shadow: 0 20px 45px -10px rgba(234, 88, 12, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .surface {
@@ -98,7 +98,7 @@
   .gradient-border-glow {
     position: relative;
     border-radius: var(--radius-lg);
-    background: linear-gradient(135deg, rgba(79, 70, 229, 0.4), rgba(124, 58, 237, 0.2), rgba(234, 88, 12, 0.3));
+    background: linear-gradient(135deg, rgba(234, 88, 12, 0.4), rgba(14, 110, 134, 0.25), rgba(234, 88, 12, 0.3));
     padding: 1.5px;
   }
   .gradient-border-glow > * {
@@ -107,13 +107,13 @@
 
   /* Gradient Typography */
   .gradient-text {
-    background: linear-gradient(135deg, #141312 0%, #312E81 55%, #4F46E5 100%);
+    background: linear-gradient(135deg, #121110 0%, #7C2D12 55%, #0E6E86 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .gradient-text-vibrant {
-    background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #EA580C 100%);
+    background: linear-gradient(135deg, #EA580C 0%, #F59E0B 50%, #0E6E86 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -171,7 +171,106 @@
 
   .scrollbar-none { scrollbar-width: none; }
   .scrollbar-none::-webkit-scrollbar { display: none; }
+
+  /* ---------- Cinematic stage: dark, colour-graded backdrop for device demos ---------- */
+  .stage {
+    position: relative;
+    isolation: isolate;
+    background: var(--stage);
+    color: #F4F1EC;
+    overflow: hidden;
+  }
+  .stage::before {
+    /* teal-and-orange grade: cool shadows, warm highlights */
+    content: '';
+    position: absolute;
+    inset: -20%;
+    z-index: -2;
+    background:
+      radial-gradient(40% 50% at 18% 30%, rgba(14, 165, 183, 0.28), transparent 70%),
+      radial-gradient(45% 55% at 82% 70%, rgba(249, 115, 22, 0.30), transparent 70%),
+      radial-gradient(60% 60% at 50% 110%, rgba(124, 45, 18, 0.35), transparent 70%);
+  }
+  .stage::after {
+    /* film vignette + faint scanline grain */
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.55) 100%),
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px);
+  }
+  .stage-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(70% 60% at 50% 50%, #000 30%, transparent 80%);
+  }
+  .stage-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Per-product grade: set --g1 / --g2 inline, these classes consume them */
+  .grade-glow {
+    background:
+      radial-gradient(60% 55% at 50% 35%, color-mix(in srgb, var(--g1) 55%, transparent), transparent 70%),
+      radial-gradient(50% 45% at 70% 85%, color-mix(in srgb, var(--g2) 45%, transparent), transparent 70%);
+    filter: blur(8px);
+  }
+  .grade-chip {
+    background: color-mix(in srgb, var(--g1) 12%, white);
+    color: color-mix(in srgb, var(--g1) 75%, black);
+    border: 1px solid color-mix(in srgb, var(--g1) 25%, transparent);
+  }
+  .grade-text {
+    background: linear-gradient(120deg, var(--g1), var(--g2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Founder signature mark */
+  .signature {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    letter-spacing: -0.01em;
+  }
 }
+
+/* Device demo keyframes */
+@keyframes demo-pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.demo-ping { animation: demo-pulse-ring 1.8s ease-out infinite; }
+
+@keyframes demo-shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+.demo-skeleton {
+  background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.05) 75%);
+  background-size: 200% 100%;
+  animation: demo-shimmer 1.6s linear infinite;
+}
+
+@keyframes demo-dash {
+  to { stroke-dashoffset: -40; }
+}
+.demo-dash { animation: demo-dash 1.2s linear infinite; }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+.animate-float-slow { animation: float-y 8s ease-in-out infinite; }
 
 /* Ambient Floating Glow Animation */
 @keyframes orb-float-1 {
@@ -244,7 +343,7 @@ html.lenis, html.lenis body { height: auto; }
   height: 10px;
   margin: -5px 0 0 -5px;
   border-radius: 999px;
-  background: #141312;
+  background: #121110;
   mix-blend-mode: difference;
   transition: width 0.35s var(--ease-out), height 0.35s var(--ease-out), margin 0.35s var(--ease-out), opacity 0.3s;
   display: grid;
@@ -255,9 +354,9 @@ html.lenis, html.lenis body { height: auto; }
   width: 80px;
   height: 80px;
   margin: -40px 0 0 -40px;
-  background: #4F46E5;
+  background: #EA580C;
   mix-blend-mode: normal;
-  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.35);
+  box-shadow: 0 10px 30px rgba(234, 88, 12, 0.35);
 }
 .cursor-dot span {
   font: 700 11px/1 theme('fontFamily.mono');
