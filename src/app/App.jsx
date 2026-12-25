@@ -1,50 +1,58 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { startLenis, stopLenis, scrollToTop } from '@/lib/lenis';
+import { scrollToTop } from '@/lib/lenis';
 import { Navbar } from '@/components/nav/Navbar';
 import { Footer } from '@/components/nav/Footer';
 import { CommandPalette } from '@/components/nav/CommandPalette';
-import { CursorFollower } from '@/components/ui/CursorFollower';
 import { QuickContactBar } from '@/components/nav/QuickContactBar';
-import { AmbientOrbs } from '@/components/ui/AmbientOrbs';
-
-// Pages
+import { ClickEffects, RouteProgress, PageFallback } from '@/components/ui/Feedback';
 import { HomePage } from '@/pages/HomePage';
-import { AboutPage } from '@/pages/AboutPage';
-import { ProjectsPage } from '@/pages/ProjectsPage';
-import { ProjectDetailPage } from '@/pages/ProjectDetailPage';
-import { SystemsPage } from '@/pages/SystemsPage';
-import { ExperiencePage } from '@/pages/ExperiencePage';
-import { SkillsPage } from '@/pages/SkillsPage';
-import { ArchitecturePage } from '@/pages/ArchitecturePage';
-import { LabPage } from '@/pages/LabPage';
-import { ResumePage } from '@/pages/ResumePage';
-import { ContactPage } from '@/pages/ContactPage';
-import { NotFoundPage } from '@/pages/NotFoundPage';
-import { AppsPage } from '@/pages/AppsPage';
-import { SoftwarePage } from '@/pages/SoftwarePage';
-import { ProductPage } from '@/pages/ProductPage';
-import { CompanyPage } from '@/pages/CompanyPage';
+
+// Every page except Home is split into its own chunk, so the first load stays
+// small and heavy pages (3D lab, case studies) only download when opened.
+const page = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })));
+const AppsPage = page(() => import('@/pages/AppsPage'), 'AppsPage');
+const SoftwarePage = page(() => import('@/pages/SoftwarePage'), 'SoftwarePage');
+const ProductPage = page(() => import('@/pages/ProductPage'), 'ProductPage');
+const CompanyPage = page(() => import('@/pages/CompanyPage'), 'CompanyPage');
+const ContactPage = page(() => import('@/pages/ContactPage'), 'ContactPage');
+const ProjectsPage = page(() => import('@/pages/ProjectsPage'), 'ProjectsPage');
+const ProjectDetailPage = page(() => import('@/pages/ProjectDetailPage'), 'ProjectDetailPage');
+const AboutPage = page(() => import('@/pages/AboutPage'), 'AboutPage');
+const SystemsPage = page(() => import('@/pages/SystemsPage'), 'SystemsPage');
+const ExperiencePage = page(() => import('@/pages/ExperiencePage'), 'ExperiencePage');
+const SkillsPage = page(() => import('@/pages/SkillsPage'), 'SkillsPage');
+const ArchitecturePage = page(() => import('@/pages/ArchitecturePage'), 'ArchitecturePage');
+const LabPage = page(() => import('@/pages/LabPage'), 'LabPage');
+const ResumePage = page(() => import('@/pages/ResumePage'), 'ResumePage');
+const NotFoundPage = page(() => import('@/pages/NotFoundPage'), 'NotFoundPage');
+
+// Warm the chunks for the main nav once the browser is idle, so clicks feel instant.
+function usePrefetchMainPages() {
+  useEffect(() => {
+    const warm = () => {
+      import('@/pages/AppsPage');
+      import('@/pages/SoftwarePage');
+      import('@/pages/ProductPage');
+      import('@/pages/CompanyPage');
+      import('@/pages/ContactPage');
+      import('@/pages/ProjectsPage');
+    };
+    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1500));
+    const id = idle(warm);
+    return () => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : clearTimeout(id));
+  }, []);
+}
 
 export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const location = useLocation();
+  usePrefetchMainPages();
 
-  // Initialize Lenis smooth scroll
-  useEffect(() => {
-    const lenis = startLenis();
-    return () => {
-      stopLenis();
-    };
-  }, []);
-
-  // Scroll to top on route change
   useEffect(() => {
     scrollToTop();
   }, [location.pathname]);
 
-  // Global keyboard shortcut for Command Palette (Cmd+K / Ctrl+K)
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -52,40 +60,21 @@ export default function App() {
         setPaletteOpen((prev) => !prev);
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-bg text-ink relative selection:bg-accent/15 selection:text-ink">
-      {/* Skip to Content for screen-readers and keyboard users */}
-      <a href="#main-content" className="skip-link">
-        Skip to main content
-      </a>
-
-      {/* Subtle Warm Film Grain Texture */}
-      <div className="grain" aria-hidden="true" />
-
-      {/* Floating Radiant Ambient Orbs */}
-      <AmbientOrbs />
-
-      {/* Custom Desktop Cursor Dot */}
-      <CursorFollower />
-
-      {/* Fixed Navigation Header */}
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      <RouteProgress />
+      <ClickEffects />
       <Navbar onOpenPalette={() => setPaletteOpen(true)} />
 
-      {/* Main Content Viewport with Smooth Page Transitions */}
       <main id="main-content" className="flex-1 pt-[var(--nav-h)] relative z-10">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          >
+        <Suspense fallback={<PageFallback />}>
+          {/* Keyed so each page fades in; there is no exit animation to wait for. */}
+          <div key={location.pathname} className="page-enter">
             <Routes location={location}>
               <Route path="/" element={<HomePage />} />
               <Route path="/apps" element={<AppsPage />} />
@@ -106,17 +95,12 @@ export default function App() {
               <Route path="/contact" element={<ContactPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        </Suspense>
       </main>
 
-      {/* Direct Floating Quick Contact Dock (WhatsApp, Phone, Email) */}
       <QuickContactBar />
-
-      {/* Global Command Palette */}
       <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
-
-      {/* Global Footer */}
       <Footer />
     </div>
   );

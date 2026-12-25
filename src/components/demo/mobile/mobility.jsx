@@ -4,7 +4,7 @@ import {
   Bike, Car, Truck, Bus, Phone, MessageCircle, ShieldAlert, Share2, Star, Navigation, MapPin, Clock,
   Wallet, Package, Check, Power, BellRing, Camera, Home, Briefcase, Plane, ChevronRight,
 } from 'lucide-react';
-import { AppBar, Avatar, Card, Chip, MiniMap, PrimaryBtn, Scene, Toast, TypeText, grad } from '../kit';
+import { AppBar, Avatar, BottomBar, Card, Chip, MiniMap, OutlineBtn, PrimaryBtn, Scene, TabBar, Toast, TypeText, grad } from '../kit';
 
 const VEHICLE_ICON = { bike: Bike, auto: Car, car: Car, suv: Car, truck: Truck, bus: Bus, parcel: Package };
 
@@ -36,7 +36,7 @@ export function RideScreen({ app, step }) {
     <div className="absolute inset-0">
       {step === 0 && (
         <Scene k="r0">
-          <MiniMap app={app} height={608} moving={false} showRoute={false} />
+          <MiniMap app={app} height={544} moving={false} showRoute={false} />
           <div className="absolute top-3 left-3 right-3 z-10">
             <Card className="px-3 py-1">
               <PlaceRow color="#12B76A" label="Pickup" value={d.pickup} />
@@ -71,8 +71,8 @@ export function RideScreen({ app, step }) {
 
       {step === 1 && (
         <Scene k="r1">
-          <MiniMap app={app} height={300} moving={false} />
-          <Sheet className="top-[270px]">
+          <MiniMap app={app} height={250} moving={false} />
+          <Sheet className="top-[215px]">
             <div className="flex items-center justify-between">
               <div className="text-[14px] font-extrabold">Choose a ride</div>
               <span className="text-[10px] font-semibold text-black/50">{d.distance}</span>
@@ -148,7 +148,7 @@ export function RideScreen({ app, step }) {
 
       {step === 3 && (
         <Scene k="r3">
-          <MiniMap app={app} height={608} vehicle={d.options[1].icon === 'bike' ? 'bike' : 'car'} duration={8} />
+          <MiniMap app={app} height={544} vehicle={d.options[1].icon === 'bike' ? 'bike' : 'car'} duration={8} />
           <div className="absolute top-3 left-3 right-3 z-10 rounded-[14px] text-white px-3 py-2.5 flex items-center gap-2 shadow-lg" style={{ background: grad(app) }}>
             <Navigation className="w-4 h-4" />
             <div className="flex-1 text-[11.5px] font-bold">On trip · reaching in {d.tripEta}</div>
@@ -241,7 +241,7 @@ export function PartnerScreen({ app, step }) {
 
       {step === 1 && (
         <Scene k="p1" className="bg-[#0F1115]">
-          <MiniMap app={app} height={608} moving={false} dim />
+          <MiniMap app={app} height={544} moving={false} dim />
           <div className="absolute inset-0 bg-black/45" />
           <div className="absolute inset-x-3 bottom-4 z-10">
             <Card className="p-4">
@@ -367,7 +367,7 @@ export function PorterScreen({ app, step }) {
               <div className="h-px bg-black/5 ml-5" />
               <PlaceRow color={app.g1} label="Drop" value={d.drop} typed />
             </Card>
-            <Card className="overflow-hidden"><MiniMap app={app} height={170} moving={false} /></Card>
+            <Card className="overflow-hidden"><MiniMap app={app} height={130} moving={false} /></Card>
             <div className="text-[11.5px] font-bold px-1">What are you sending?</div>
             <div className="flex flex-wrap gap-1.5">
               {d.goods.map((g, i) => <Chip key={g} app={app} active={i === 1}>{g}</Chip>)}
@@ -407,8 +407,11 @@ export function PorterScreen({ app, step }) {
               <span>Add labour for loading</span>
               <span className="w-9 h-5 rounded-full p-0.5" style={{ background: app.g1 }}><span className="block w-4 h-4 rounded-full bg-white ml-auto" /></span>
             </Card>
-            <PrimaryBtn app={app} pulse>Book {d.vehicles[d.selected ?? 2].name} · {d.vehicles[d.selected ?? 2].fare}</PrimaryBtn>
           </div>
+          <BottomBar>
+            <div className="flex items-center justify-between text-[10.5px]"><span className="text-black/50">Pay by <b className="text-black">UPI / cash</b></span><span className="font-extrabold" style={{ color: app.g1 }}>Apply coupon</span></div>
+            <PrimaryBtn app={app} pulse>Book {d.vehicles[d.selected ?? 2].name} · {d.vehicles[d.selected ?? 2].fare}</PrimaryBtn>
+          </BottomBar>
         </Scene>
       )}
 
@@ -461,7 +464,7 @@ export function PorterScreen({ app, step }) {
 
       {step === 3 && (
         <Scene k="t3">
-          <MiniMap app={app} height={608} vehicle="truck" route="c" duration={8} />
+          <MiniMap app={app} height={544} vehicle="truck" route="c" duration={8} />
           <div className="absolute top-3 left-3 right-3 z-10 rounded-[14px] text-white px-3 py-2.5 flex items-center gap-2 shadow-lg" style={{ background: grad(app) }}>
             <Truck className="w-4 h-4" />
             <div className="flex-1 text-[11.5px] font-bold">In transit · drop in {d.dropEta}</div>
@@ -492,7 +495,7 @@ export function TrackScreen({ app, step }) {
   return (
     <div className="absolute inset-0 bg-[#F4F5F7]">
       <AppBar app={app} tone="brand" title={d.title} sub={d.sub} back={false} right={<BellRing className="w-4 h-4" />} />
-      <MiniMap app={app} height={step === 3 ? 180 : 250} vehicle={d.vehicle} moving={step !== 0} route="a" duration={9} />
+      <MiniMap app={app} height={step === 3 ? 170 : 210} vehicle={d.vehicle} moving={step !== 0} route="a" duration={9} />
       {step === 2 && (
         <motion.div
           initial={{ y: -60, opacity: 0 }}
@@ -532,12 +535,12 @@ export function TrackScreen({ app, step }) {
               </div>
               <div className="text-right leading-tight"><div className="text-[13px] font-extrabold" style={{ color: app.g1 }}>{d.eta}</div><div className="text-[9px] text-black/45">ETA</div></div>
             </Card>
-            <Card className="p-3.5">
+            <Card className="px-3.5 py-3">
               {d.stops.map((s, i) => (
                 <div key={s} className="flex gap-3">
                   <div className="flex flex-col items-center">
                     <span className="w-3.5 h-3.5 rounded-full border-[3px] bg-white" style={{ borderColor: i <= current ? app.g1 : '#D0D5DD' }} />
-                    {i < d.stops.length - 1 && <span className="w-[2px] h-6" style={{ background: i < current ? app.g1 : '#E4E7EC' }} />}
+                    {i < d.stops.length - 1 && <span className="w-[2px] h-[18px]" style={{ background: i < current ? app.g1 : '#E4E7EC' }} />}
                   </div>
                   <div className="flex-1 flex justify-between text-[11px] leading-tight">
                     <span className={i === current ? 'font-extrabold' : 'font-semibold text-black/70'}>{s}</span>

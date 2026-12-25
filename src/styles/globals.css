@@ -118,19 +118,57 @@
     -webkit-text-fill-color: transparent;
   }
 
-  /* Tactile High-Feedback Buttons */
+  /* Buttons: quick lift on hover, firm press on click, ripple from the click point (ClickEffects). */
   .btn-tactile {
     position: relative;
-    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+    transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.18s ease, filter 0.18s ease, background-color 0.18s ease;
     cursor: pointer;
     user-select: none;
     overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
   .btn-tactile:hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
+    filter: brightness(1.05);
   }
   .btn-tactile:active {
-    transform: translateY(1px) scale(0.96) !important;
+    transform: scale(0.97) !important;
+    filter: brightness(0.96);
+    transition-duration: 0.06s;
+  }
+  [data-ripple] {
+    position: relative;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale 0.12s ease;
+  }
+  [data-ripple]:active { scale: 0.985; }
+
+  /* Push button: sits on a solid "depth" edge and sinks into it when pressed.
+     --press sets the edge colour (defaults to deep orange). */
+  .btn-press {
+    box-shadow: 0 4px 0 0 var(--press, #9a3412), 0 12px 24px -12px var(--press-glow, rgba(234, 88, 12, 0.6));
+  }
+  .btn-press:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 0 var(--press, #9a3412), 0 18px 30px -14px var(--press-glow, rgba(234, 88, 12, 0.65));
+  }
+  .btn-press:active {
+    transform: translateY(3px) !important;
+    box-shadow: 0 1px 0 0 var(--press, #9a3412), 0 4px 10px -6px var(--press-glow, rgba(234, 88, 12, 0.5));
+    filter: brightness(0.97);
+  }
+  .btn-press-green { --press: #166534; --press-glow: rgba(22, 163, 74, 0.55); }
+  .btn-press-dark { --press: rgba(0, 0, 0, 0.55); --press-glow: rgba(0, 0, 0, 0.35); }
+
+  /* Hero category chips: the active chip fills up like a timer. */
+  .hero-chip-fill { animation: hero-chip-fill linear forwards; transform-origin: left center; }
+  @keyframes hero-chip-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .btn-tactile:focus-visible,
+  [data-ripple]:focus-visible,
+  [data-ripple] a:focus-visible {
+    outline: 2px solid rgb(var(--accent-rgb));
+    outline-offset: 2px;
   }
 
   /* Shimmer sweep effect on buttons */
@@ -441,3 +479,61 @@ html.lenis, html.lenis body { height: auto; }
   .print-plain * { color: #111 !important; }
   a { text-decoration: underline; }
 }
+
+/* ---------------------------------------------------------------- */
+/* Click and navigation feedback                                     */
+/* ---------------------------------------------------------------- */
+.ripple {
+  position: absolute;
+  z-index: 30;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.22;
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes ripple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  height: 2.5px;
+  width: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #F97316, #FBBF24, #2DD4BF);
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.55);
+  animation: route-progress 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.route-progress--wait { animation: route-wait 1.2s ease-in-out infinite; }
+@keyframes route-progress {
+  0% { width: 0; opacity: 1; }
+  70% { width: 100%; opacity: 1; }
+  100% { width: 100%; opacity: 0; }
+}
+@keyframes route-wait {
+  0% { width: 0; left: 0; }
+  50% { width: 60%; left: 20%; }
+  100% { width: 0; left: 100%; }
+}
+
+/* Pages fade in on navigation (opacity only, so fixed and sticky children are unaffected). */
+.page-enter { animation: fade-in 0.22s ease-out both; }
+.fade-in { animation: fade-in 0.25s ease-out both; }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ripple, .route-progress, .page-enter, .fade-in { animation: none !important; }
+  .route-progress { display: none; }
+}
+
+/* Horizontal chip rows that scroll on small screens without a visible scrollbar. */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

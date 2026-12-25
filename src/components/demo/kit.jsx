@@ -41,6 +41,28 @@ export function useClip(count, ms = 2800, { autoplay = true, initial = 0 } = {})
   return { ref, step, setStep, running, paused, setPaused, ms };
 }
 
+/**
+ * True while the element is on screen or within `margin` of it. Demos use it to
+ * mount only when near the viewport and unmount again when scrolled far away,
+ * so a page with 40 demos only ever runs a handful at once.
+ */
+export function useNear(margin = '300px 0px', eager = false) {
+  const ref = useRef(null);
+  const [near, setNear] = useState(eager);
+  useEffect(() => {
+    if (eager) return undefined;
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) {
+      setNear(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: margin });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [margin, eager]);
+  return [ref, near];
+}
+
 /* ------------------------------------------------------------------ */
 /* Fit: renders children at a fixed base size and scales to the width */
 /* ------------------------------------------------------------------ */
@@ -75,7 +97,7 @@ export function Fit({ baseW, baseH, max = 1, className, children }) {
 /* Device frames                                                       */
 /* ------------------------------------------------------------------ */
 export const PHONE_W = 320;
-export const PHONE_H = 664;
+export const PHONE_H = 600;
 
 function StatusBar({ dark }) {
   const c = dark ? '#fff' : '#111';
@@ -121,7 +143,7 @@ export function PhoneFrame({ children, darkStatus = false, os = 'ios', className
 }
 
 export const BROWSER_W = 1120;
-export const BROWSER_H = 700;
+export const BROWSER_H = 600;
 
 export function BrowserFrame({ url, children, className }) {
   return (
@@ -143,7 +165,7 @@ export function BrowserFrame({ url, children, className }) {
         </div>
         <div className="w-[52px]" />
       </div>
-      <div className="relative h-[660px] overflow-hidden text-[#14161b]" style={{ fontFamily: '"Plus Jakarta Sans", "Geist Variable", system-ui, sans-serif' }}>
+      <div className="relative h-[560px] overflow-hidden text-[#14161b]" style={{ fontFamily: '"Plus Jakarta Sans", "Geist Variable", system-ui, sans-serif' }}>
         {children}
       </div>
     </div>
@@ -243,6 +265,20 @@ export function PrimaryBtn({ app, children, className, pulse }) {
     </div>
   );
 }
+
+/** Pinned action area at the bottom of a screen (summary line + main button), like a real app's sticky footer. */
+export function BottomBar({ children, className }) {
+  return (
+    <div className={cn('absolute bottom-0 inset-x-0 z-20 bg-white border-t border-black/[0.06] px-3 pt-2.5 pb-4 space-y-2 shadow-[0_-10px_24px_-18px_rgba(0,0,0,0.3)]', className)}>
+      {children}
+    </div>
+  );
+}
+
+function OutlineBtn({ children }) {
+  return <div className="h-[42px] rounded-[14px] border border-black/10 bg-white text-[12.5px] font-bold flex items-center justify-center gap-1.5">{children}</div>;
+}
+export { OutlineBtn };
 
 export function Card({ children, className, style }) {
   return (

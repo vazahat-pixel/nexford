@@ -472,7 +472,7 @@ export const apps = [
       trendTitle: 'Health trends', weekly: [70, 74, 68, 72, 66, 64, 62], lineTitle: 'Blood pressure (systolic)', lineValue: '128 avg',
       insight: 'BP is trending down this week. Keep it up.', planTitle: 'Medicine schedule',
       plan: [['Metformin 500 mg', '8:00 AM · after breakfast', '💊'], ['Amlodipine 5 mg', '9:00 AM', '💊'], ['Vitamin B12', '2:00 PM · after lunch', '💊'], ['Metformin 500 mg', '8:30 PM · after dinner', '💊']],
-      appt: { kicker: 'Next follow-up', title: 'Dr. Meera Joshi · BP review', when: 'Mon, 4 Jan · 11:30 AM · family notified' },
+      appt: { kicker: 'Next follow-up', title: 'Dr. Meera Joshi · BP review', when: 'Mon, 4 Jan · 11:30 AM · family notified' }, planCta: 'Book follow-up', tabs: ['Today', 'Medicines', 'Vitals', 'Family'],
     },
   }),
 

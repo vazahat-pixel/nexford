@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import {
   Search, MapPin, ShoppingBag, Heart, Star, Clock, Check, ChevronDown, ScanLine, MessageCircle, Bike, Percent, Store, Truck,
 } from 'lucide-react';
-import { AppBar, Avatar, Card, Chip, MiniMap, PrimaryBtn, Scene, Toast, TypeText, grad } from '../kit';
+import { AppBar, Avatar, BottomBar, Card, Chip, MiniMap, OutlineBtn, PrimaryBtn, Scene, TabBar, Toast, TypeText, grad } from '../kit';
 
 function Counter({ app, qty, delay = 0 }) {
   if (!qty) {
@@ -124,7 +124,7 @@ export function QuickScreen({ app, step }) {
       {step === 2 && (
         <Scene k="q2">
           <AppBar app={app} title="Checkout" sub={d.address} />
-          <div className="p-3 space-y-2.5">
+          <div className="p-3 space-y-2">
             <Card className="p-3 flex items-center gap-2.5">
               <span className="w-9 h-9 rounded-[10px] flex items-center justify-center text-white" style={{ background: grad(app) }}><Clock className="w-4 h-4" /></span>
               <div className="leading-tight"><div className="text-[12px] font-extrabold">{d.etaLabel || 'Delivery in'} {d.eta}</div><div className="text-[10px] text-black/50">Shipment of {d.cartItems} items</div></div>
@@ -133,14 +133,14 @@ export function QuickScreen({ app, step }) {
               <Percent className="w-4 h-4 text-[#067647]" />
               <span className="text-[#067647]">{d.saving}</span>
             </Card>
-            <Card className="p-3.5">
-              <div className="text-[12px] font-extrabold mb-2">Bill details</div>
+            <Card className="p-3">
+              <div className="text-[12px] font-extrabold mb-1.5">Bill details</div>
               <BillRows rows={d.bill} total={d.total} />
             </Card>
-            <Card className="p-3.5">
-              <div className="text-[12px] font-extrabold mb-2">Pay using</div>
+            <Card className="p-3">
+              <div className="text-[12px] font-extrabold mb-1">Pay using</div>
               {['UPI', 'Debit / Credit card', 'Cash on delivery'].map((m, i) => (
-                <div key={m} className="flex items-center justify-between py-1.5 text-[11.5px] font-semibold">
+                <div key={m} className="flex items-center justify-between py-1 text-[11.5px] font-semibold">
                   <span>{m}</span>
                   <span className="w-4 h-4 rounded-full border-2 flex items-center justify-center" style={{ borderColor: i === 0 ? app.g1 : '#D0D5DD' }}>
                     {i === 0 && <span className="w-2 h-2 rounded-full" style={{ background: app.g1 }} />}
@@ -226,6 +226,7 @@ export function FoodScreen({ app, step }) {
               </motion.div>
             ))}
           </div>
+          <TabBar app={app} items={d.tabs || ['Delivery', 'Dining', 'Orders', 'Account']} />
         </Scene>
       )}
 
@@ -435,7 +436,15 @@ export function ShopScreen({ app, step }) {
                 );
               })}
             </Card>
+            <Card className="p-3 flex items-start gap-2.5">
+              <MapPin className="w-4 h-4 mt-0.5 shrink-0" style={{ color: app.g1 }} />
+              <div className="leading-tight text-[11px]"><div className="font-bold">Delivering to {d.customer}</div><div className="text-black/50">{d.address}</div></div>
+            </Card>
           </div>
+          <BottomBar className="grid grid-cols-2 gap-2 space-y-0">
+            <OutlineBtn>Need help?</OutlineBtn>
+            <OutlineBtn>View invoice</OutlineBtn>
+          </BottomBar>
         </Scene>
       )}
     </div>
@@ -565,8 +574,11 @@ export function PosScreen({ app, step }) {
                 ))}
               </div>
             </Card>
-            <PrimaryBtn app={app}>Start next bill</PrimaryBtn>
           </div>
+          <BottomBar className="grid grid-cols-2 gap-2 space-y-0">
+            <OutlineBtn>Print summary</OutlineBtn>
+            <PrimaryBtn app={app}>Start next bill</PrimaryBtn>
+          </BottomBar>
         </Scene>
       )}
     </div>

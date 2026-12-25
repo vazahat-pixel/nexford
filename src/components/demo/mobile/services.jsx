@@ -3,8 +3,9 @@ import { motion } from 'framer-motion';
 import {
   Search, Star, Check, Calendar, Clock, MapPin, Bell, ScanLine, ArrowUpRight, ArrowDownLeft, Play, Award, Flame,
   Heart, Pill, Camera, Store, Wifi, Car, Waves, Coffee, Snowflake, Send, Users, BarChart3, Plus, Minus, ShieldCheck,
+  Pause, SkipBack, SkipForward,
 } from 'lucide-react';
-import { AppBar, Avatar, Card, Chip, MiniMap, PrimaryBtn, Scene, Toast, TypeText, grad } from '../kit';
+import { AppBar, Avatar, BottomBar, Card, Chip, MiniMap, OutlineBtn, PrimaryBtn, Scene, TabBar, Toast, TypeText, grad } from '../kit';
 
 function SuccessHero({ app, title, sub }) {
   return (
@@ -48,6 +49,7 @@ export function BookingScreen({ app, step }) {
               </motion.div>
             ))}
           </div>
+          <TabBar app={app} items={d.tabs || ['Home', 'Bookings', 'Offers', 'Account']} />
         </Scene>
       )}
 
@@ -87,8 +89,14 @@ export function BookingScreen({ app, step }) {
               <div className="flex-1 leading-tight"><div className="text-[12px] font-bold">{d.pro.name}</div><div className="text-[10px] text-black/50">{d.pro.role} · {d.pro.exp}</div></div>
               <span className="flex items-center gap-0.5 text-[10.5px] font-extrabold"><Star className="w-3 h-3 fill-amber-400 text-amber-400" />{d.pro.rating}</span>
             </Card>
-            <PrimaryBtn app={app} pulse>{d.confirmCta}</PrimaryBtn>
           </div>
+          <BottomBar>
+            <div className="flex items-center justify-between text-[10.5px]">
+              <span className="text-black/50">Selected <b className="text-black">{d.days[1].join(' ')} · {d.slots[3]}</b></span>
+              {d.total && <span className="font-extrabold">{d.total}</span>}
+            </div>
+            <PrimaryBtn app={app} pulse>{d.confirmCta}</PrimaryBtn>
+          </BottomBar>
         </Scene>
       )}
 
@@ -276,6 +284,10 @@ export function WalletScreen({ app, step }) {
               </motion.div>
             ))}
           </div>
+          <BottomBar className="grid grid-cols-2 gap-2 space-y-0">
+            <OutlineBtn>Share receipt</OutlineBtn>
+            <PrimaryBtn app={app}>Done</PrimaryBtn>
+          </BottomBar>
         </Scene>
       )}
     </div>
@@ -367,6 +379,10 @@ export function LearnScreen({ app, step }) {
               Correct! +10 XP · {d.quiz.explain}
             </motion.div>
           </div>
+          <BottomBar>
+            <div className="flex items-center justify-between text-[10.5px]"><span className="text-black/50">Score so far</span><span className="font-extrabold" style={{ color: app.g1 }}>3 / 4 correct</span></div>
+            <PrimaryBtn app={app}>Next question</PrimaryBtn>
+          </BottomBar>
         </Scene>
       )}
 
@@ -394,8 +410,11 @@ export function LearnScreen({ app, step }) {
                 <div className="text-[10px] text-black/50 mt-1">{d.learner} · Verified ID {d.certId}</div>
               </Card>
             </motion.div>
-            <PrimaryBtn app={app}>{d.resultCta}</PrimaryBtn>
           </div>
+          <BottomBar className="grid grid-cols-[1fr_1.4fr] gap-2 space-y-0">
+            <OutlineBtn>Next module</OutlineBtn>
+            <PrimaryBtn app={app}>{d.resultCta}</PrimaryBtn>
+          </BottomBar>
         </Scene>
       )}
     </div>
@@ -462,6 +481,11 @@ export function HealthScreen({ app, step }) {
               <span className="text-[13px] font-extrabold tabular-nums">{d.workout.bpm}</span>
             </div>
           </div>
+          <div className="absolute bottom-6 inset-x-0 flex items-center justify-center gap-6 text-white">
+            <span className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center"><SkipBack className="w-4 h-4" /></span>
+            <span className="w-16 h-16 rounded-full flex items-center justify-center shadow-lg" style={{ background: grad(app), boxShadow: `0 10px 30px -8px ${app.g1}` }}><Pause className="w-6 h-6 fill-white" /></span>
+            <span className="w-11 h-11 rounded-full bg-white/10 flex items-center justify-center"><SkipForward className="w-4 h-4" /></span>
+          </div>
         </Scene>
       )}
 
@@ -487,6 +511,7 @@ export function HealthScreen({ app, step }) {
             </Card>
             <Card className="p-3 text-[11px] font-semibold flex items-center gap-2"><BarChart3 className="w-4 h-4" style={{ color: app.g1 }} />{d.insight}</Card>
           </div>
+          <TabBar app={app} items={d.tabs || ['Today', 'Workouts', 'Trends', 'Profile']} active={2} />
         </Scene>
       )}
 
@@ -509,6 +534,10 @@ export function HealthScreen({ app, step }) {
               <div className="text-[10px] text-white/85">{d.appt.when}</div>
             </Card>
           </div>
+          <BottomBar className="grid grid-cols-2 gap-2 space-y-0">
+            <OutlineBtn>Add habit</OutlineBtn>
+            <PrimaryBtn app={app}>{d.planCta || 'Message coach'}</PrimaryBtn>
+          </BottomBar>
         </Scene>
       )}
     </div>
@@ -559,6 +588,10 @@ export function FieldScreen({ app, step }) {
               );
             })}
           </div>
+          <BottomBar>
+            <div className="flex items-center justify-between text-[10.5px]"><span className="text-black/50">GPS check-in required at each stop</span><span className="font-extrabold" style={{ color: app.g1 }}>{d.outlets.length} stops</span></div>
+            <PrimaryBtn app={app}>Start route</PrimaryBtn>
+          </BottomBar>
         </Scene>
       )}
 
@@ -596,7 +629,11 @@ export function FieldScreen({ app, step }) {
               </motion.div>
             ))}
           </div>
-          <div className="px-3"><Card className="overflow-hidden"><MiniMap app={app} height={170} route="c" moving={false} /></Card></div>
+          <div className="px-3"><Card className="overflow-hidden"><MiniMap app={app} height={150} route="c" moving={false} /></Card></div>
+          <BottomBar className="grid grid-cols-2 gap-2 space-y-0">
+            <OutlineBtn>Add note</OutlineBtn>
+            <PrimaryBtn app={app}>Submit day report</PrimaryBtn>
+          </BottomBar>
         </Scene>
       )}
     </div>
@@ -704,8 +741,10 @@ export function StayScreen({ app, step }) {
               <div className="leading-tight text-[11px]"><div className="font-bold flex items-center gap-1.5"><Users className="w-3.5 h-3.5" style={{ color: app.g1 }} />{d.guestsLabel}</div><div className="text-black/50">{d.guests}</div></div>
               <div className="flex items-center gap-2"><span className="w-7 h-7 rounded-full border border-black/15 flex items-center justify-center"><Minus className="w-3 h-3" /></span><span className="text-[12px] font-extrabold">2</span><span className="w-7 h-7 rounded-full border border-black/15 flex items-center justify-center"><Plus className="w-3 h-3" /></span></div>
             </Card>
-            <PrimaryBtn app={app} className="mt-4" pulse>{d.dateCta}</PrimaryBtn>
           </div>
+          <BottomBar>
+            <PrimaryBtn app={app} pulse>{d.dateCta}</PrimaryBtn>
+          </BottomBar>
         </Scene>
       )}
 
@@ -757,11 +796,19 @@ export function ChatScreen({ app, step }) {
               </motion.div>
             ))}
           </div>
+          <TabBar app={app} items={d.tabs || ['Chats', 'Notices', 'Payments', 'Profile']} />
         </Scene>
       ) : (
         <div className="absolute inset-0">
           <AppBar app={app} title={d.room} sub={d.members} right={<Users className="w-4 h-4" />} />
-          <div className="px-3 pt-3 space-y-2">
+          {d.pinned && (
+            <div className="absolute top-[54px] left-3 right-3 z-10 rounded-[12px] bg-white border border-black/5 shadow-sm px-3 py-2 flex items-center gap-2 text-[10.5px]">
+              <span className="w-1 self-stretch rounded-full" style={{ background: app.g1 }} />
+              <span className="min-w-0"><span className="block font-extrabold" style={{ color: app.g1 }}>Pinned</span><span className="block truncate text-black/60">{d.pinned}</span></span>
+            </div>
+          )}
+          <div className={`absolute inset-x-0 bottom-[70px] px-3 flex flex-col justify-end gap-2 overflow-hidden ${d.pinned ? 'top-[108px]' : 'top-[56px]'}`}>
+            <div className="self-center px-2.5 py-0.5 rounded-full bg-black/[0.06] text-[9px] font-semibold text-black/45">Today</div>
             {d.messages.slice(0, shown).map((m, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 10, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: i >= shown - 2 ? 0.25 * (i - (shown - 2)) + 0.2 : 0 }} className={`flex ${m.me ? 'justify-end' : 'justify-start'}`}>
                 <div className={`max-w-[78%] rounded-[16px] px-3 py-2 text-[11.5px] leading-snug ${m.me ? 'text-white rounded-br-[4px]' : 'bg-white rounded-bl-[4px] border border-black/5'}`} style={m.me ? { background: grad(app, 120) } : undefined}>

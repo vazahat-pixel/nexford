@@ -1,275 +1,161 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Mail, Copy, Check, Send, MapPin, Clock, MessageSquare, Sparkles, Building2, Phone, MessageCircle, ArrowUpRight } from 'lucide-react';
-import { site } from '@/content/site.config';
-import { copyText } from '@/lib/utils';
-import { CrosshairGroup } from '@/components/ui/Crosshair';
+import { Mail, Copy, Check, Phone, MessageCircle, ArrowUpRight, Send } from 'lucide-react';
+import { site, founder } from '@/content/site.config';
+import { copyText, cn } from '@/lib/utils';
+import { FounderChip } from '@/components/brand/Founder';
+
+const PROJECT_TYPES = ['Mobile app (Android / iOS)', 'Website', 'Business software (ERP, CRM, admin panel)', 'App + admin panel + website', 'Not sure yet'];
+const BUDGETS = ['Not decided', 'Under ₹1 lakh', '₹1 – 3 lakh', '₹3 – 8 lakh', '₹8 lakh +', 'USD budget (international)'];
+
+const first = founder.name.split(' ')[0];
+const tel = `tel:${site.phone.replace(/[^0-9+]/g, '')}`;
+const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+
+const field = 'w-full px-3 py-2.5 rounded-lg bg-surface-2 border border-line text-sm text-ink placeholder:text-faint focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 transition-shadow';
 
 export function ContactPage() {
   const [searchParams] = useSearchParams();
   const [copied, setCopied] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    projectType: 'Enterprise ERP / Billing',
-    budget: '$5k - $15k / ₹4L - ₹12L',
-    message: '',
-  });
-
-  const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-    'Hi Nexford Digital team, I would like to schedule a call to discuss an enterprise engineering project.',
-  )}`;
+  const [sentVia, setSentVia] = useState(null);
+  const [form, setForm] = useState({ name: '', reach: '', type: PROJECT_TYPES[0], budget: BUDGETS[0], message: '' });
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   useEffect(() => {
-    const subjectParam = searchParams.get('subject');
-    if (subjectParam) {
-      setFormData((prev) => ({
-        ...prev,
-        message: `Hi Nexford Digital team,\n\nI am requesting an architecture blueprint & commercial quotation for:\n${subjectParam}\n\nPlease share the technical scope, timeline, and proposal.`,
-      }));
-    }
+    const subject = searchParams.get('subject');
+    if (subject) setForm((f) => ({ ...f, message: `I am interested in: ${subject}\n\n` }));
   }, [searchParams]);
 
-  const handleCopyEmail = async () => {
-    const ok = await copyText(site.email);
-    if (ok) {
+  const summary = () =>
+    [
+      `Hi ${first}, I found you on the ${site.name} website.`,
+      '',
+      `Name: ${form.name}`,
+      `Contact: ${form.reach}`,
+      `Project: ${form.type}`,
+      `Budget: ${form.budget}`,
+      '',
+      form.message.trim(),
+    ].join('\n');
+
+  // No server is involved: the client's own WhatsApp or mail app opens with every detail filled in.
+  const send = (via) => (e) => {
+    e.preventDefault();
+    const formEl = e.currentTarget.form || e.currentTarget;
+    if (formEl.reportValidity && !formEl.reportValidity()) return;
+    const url =
+      via === 'whatsapp'
+        ? wa(summary())
+        : `mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry from ${form.name}`)}&body=${encodeURIComponent(summary())}`;
+    if (via === 'whatsapp') window.open(url, '_blank', 'noopener');
+    else window.location.href = url;
+    setSentVia(via);
+  };
+
+  const copyEmail = async () => {
+    if (await copyText(site.email)) {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 1800);
     }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setFormSubmitted(true);
-  };
+  const cards = [
+    { href: wa(`Hi ${first}, I would like to discuss a project with ${site.name}.`), external: true, icon: MessageCircle, tint: 'bg-[#128C4A]/10 text-[#128C4A]', title: 'WhatsApp', sub: site.phone, cta: 'Open chat' },
+    { href: tel, icon: Phone, tint: 'bg-accent/10 text-accent-text', title: 'Call', sub: site.phone, cta: 'Call now' },
+    { href: `mailto:${site.email}`, icon: Mail, tint: 'bg-sky-500/10 text-accent-2', title: 'Email', sub: site.email, cta: 'Write email' },
+  ];
 
   return (
     <>
       <Helmet>
-        <title>Direct Contact & Architecture Scoping | {site.name}</title>
-        <meta
-          name="description"
-          content={`Engage ${site.name} directly via WhatsApp, Phone, or Project Inquiry form for custom enterprise engineering.`}
-        />
+        <title>{`Contact ${founder.name} | ${site.name}`}</title>
+        <meta name="description" content={`Talk to ${founder.name}, founder of ${site.name}, on WhatsApp, phone or email about your app, website or software project.`} />
       </Helmet>
 
-      <div className="shell pt-12 sm:pt-16 pb-24 space-y-12 max-w-4xl">
-        <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/25 text-xs font-mono text-accent-text">
-            <span>DIRECT CLIENT DESK // NEXFORD DIGITAL</span>
+      <div className="shell pt-8 sm:pt-10 pb-14 max-w-5xl space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-ink">
+              Talk to <span className="font-serif italic font-normal text-accent-text">{founder.name}</span> directly
+            </h1>
+            <p className="text-sm sm:text-base text-muted max-w-xl">No sales team in between. Message, call or email, or fill the short form below and it opens in WhatsApp ready to send.</p>
           </div>
-          <h1 className="t-h1 text-ink font-semibold tracking-tight">
-            Connect With Our Engineering Team
-          </h1>
-          <p className="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-            Choose the fastest way to connect. We provide initial technical discovery and high-level architectural proposals within 24–48 hours.
-          </p>
+          <FounderChip />
         </div>
 
-        {/* 1-Click Fast Contact Hero Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {/* Card 1: WhatsApp */}
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-tactile surface p-5 rounded-2xl border border-line hover:border-[#25D366] hover:shadow-lg transition-all flex flex-col justify-between space-y-3 group bg-surface-1"
-          >
-            <div className="flex items-center justify-between">
-              <div className="w-10 h-10 rounded-xl bg-[#25D366]/10 text-[#25D366] flex items-center justify-center">
-                <MessageCircle className="w-5 h-5 fill-current" />
-              </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#25D366]/15 text-[#1b9a4a] font-bold">
-                Fastest
-              </span>
-            </div>
-            <div>
-              <div className="text-sm font-semibold text-ink group-hover:text-[#25D366] transition-colors">
-                Chat on WhatsApp
-              </div>
-              <p className="text-xs text-muted mt-1">Direct message our solutions lead. Average reply: &lt; 15 mins.</p>
-            </div>
-            <div className="text-xs font-mono font-medium text-[#1b9a4a] flex items-center gap-1 pt-1">
-              <span>Open WhatsApp</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </div>
-          </a>
-
-          {/* Card 2: Phone Call */}
-          <a
-            href={`tel:${site.phone.replace(/[^0-9+]/g, '')}`}
-            className="btn-tactile surface p-5 rounded-2xl border border-line hover:border-accent hover:shadow-lg transition-all flex flex-col justify-between space-y-3 group bg-surface-1"
-          >
-            <div className="flex items-center justify-between">
-              <div className="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
-                <Phone className="w-5 h-5" />
-              </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-2 text-faint font-medium">
-                10 AM - 8 PM IST
-              </span>
-            </div>
-            <div>
-              <div className="text-sm font-semibold text-ink group-hover:text-accent-text transition-colors">
-                Call Direct Desk
-              </div>
-              <p className="text-xs text-muted mt-1">{site.phone} • Direct line for founder & engineering lead.</p>
-            </div>
-            <div className="text-xs font-mono font-medium text-accent-text flex items-center gap-1 pt-1">
-              <span>Dial Number</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </div>
-          </a>
-
-          {/* Card 3: Direct Email */}
-          <div className="surface p-5 rounded-2xl border border-line flex flex-col justify-between space-y-3 bg-surface-1">
-            <div className="flex items-center justify-between">
-              <div className="w-10 h-10 rounded-xl bg-sky-500/10 text-accent-2 flex items-center justify-center">
-                <Mail className="w-5 h-5" />
-              </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-surface-2 text-faint font-medium">
-                Formal RFPs
-              </span>
-            </div>
-            <div>
-              <div className="text-sm font-semibold text-ink">
-                Send Scope Document
-              </div>
-              <p className="text-xs text-muted mt-1 font-mono truncate">{site.email}</p>
-            </div>
-            <button
-              onClick={handleCopyEmail}
-              className="btn-tactile text-xs font-mono font-medium text-accent-2 flex items-center gap-1 pt-1 hover:underline cursor-pointer"
-              type="button"
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {cards.map(({ href, external, icon: I, tint, title, sub, cta }) => (
+            <a
+              key={title}
+              href={href}
+              {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+              className="btn-tactile group rounded-2xl border border-line bg-surface-1 p-4 flex items-center gap-3 hover:border-line-strong hover:shadow-[0_14px_30px_-20px_rgba(18,17,16,0.4)]"
             >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-success" />
-                  <span className="text-success">Copied to Clipboard!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>Copy Agency Email</span>
-                </>
-              )}
-            </button>
-          </div>
+              <span className={cn('w-10 h-10 rounded-xl flex items-center justify-center shrink-0', tint)}><I className="w-5 h-5" /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold text-ink">{title}</span>
+                <span className="block text-xs text-muted truncate">{sub}</span>
+              </span>
+              <span className="text-[11px] font-semibold text-faint group-hover:text-ink inline-flex items-center gap-0.5 shrink-0">{cta}<ArrowUpRight className="w-3.5 h-3.5" /></span>
+            </a>
+          ))}
         </div>
 
-        {/* Detailed Requirement Form */}
-        <div className="surface p-6 sm:p-8 rounded-2xl relative bg-surface-1">
-          <CrosshairGroup />
-
-          {formSubmitted ? (
-            <div className="py-12 text-center space-y-4 animate-in fade-in duration-200">
-              <div className="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 flex items-center justify-center mx-auto">
-                <Check className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-semibold text-ink">Inquiry Dispatched</h3>
-              <p className="text-sm text-muted max-w-sm mx-auto">
-                Thank you, {formData.name}. Our solutions architect will review your requirements and respond within 24 hours.
-              </p>
-              <button
-                onClick={() => {
-                  setFormSubmitted(false);
-                  setFormData({ name: '', email: '', phone: '', projectType: 'Enterprise ERP / Billing', budget: '$5k - $15k / ₹4L - ₹12L', message: '' });
-                }}
-                className="btn-tactile px-4 py-2 rounded-lg bg-surface-2 border border-line text-xs font-mono text-ink hover:bg-surface-3 transition-colors cursor-pointer"
-                type="button"
-              >
-                Submit another inquiry
-              </button>
+        <div className="rounded-2xl border border-line bg-surface-1 p-5 sm:p-6">
+          {sentVia ? (
+            <div className="py-8 text-center space-y-3 fade-in">
+              <div className="w-11 h-11 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mx-auto"><Check className="w-5 h-5" /></div>
+              <h2 className="text-lg font-semibold text-ink">{sentVia === 'whatsapp' ? 'WhatsApp is open with your details' : 'Your email app is open with your details'}</h2>
+              <p className="text-sm text-muted max-w-md mx-auto">Press <strong>Send</strong> there to deliver the message to {first}. If nothing opened, use the WhatsApp, call or email buttons above.</p>
+              <button type="button" onClick={() => setSentVia(null)} className="btn-tactile px-4 py-2 rounded-lg bg-surface-2 border border-line text-xs font-semibold text-ink">Edit and send again</button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="border-b border-line pb-3">
-                <h3 className="text-lg font-semibold text-ink">Submit Technical Scope or RFP</h3>
-                <p className="text-xs font-mono text-faint">Fill out your target specifications below for a formal blueprint & quotation.</p>
+            <form onSubmit={send('whatsapp')} className="space-y-4">
+              <div className="flex items-baseline justify-between gap-3 flex-wrap">
+                <h2 className="text-lg font-semibold text-ink">Tell {first} about your project</h2>
+                <span className="text-[11px] text-faint">Takes about a minute</span>
               </div>
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="text-xs font-mono text-faint block">Contact Name</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Vikram Singhal"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-surface-2 border border-line text-sm text-ink placeholder:text-faint focus:outline-none focus:border-accent"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-mono text-faint block">Work Email</label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="vikram@enterprise.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-surface-2 border border-line text-sm text-ink placeholder:text-faint focus:outline-none focus:border-accent"
-                  />
-                </div>
+                <label className="space-y-1 block">
+                  <span className="text-xs text-faint">Your name</span>
+                  <input required value={form.name} onChange={set('name')} placeholder="e.g. Rohit Sharma" className={field} autoComplete="name" />
+                </label>
+                <label className="space-y-1 block">
+                  <span className="text-xs text-faint">Phone or email</span>
+                  <input required value={form.reach} onChange={set('reach')} placeholder="So Vazahat can reply" className={field} autoComplete="email" />
+                </label>
+                <label className="space-y-1 block">
+                  <span className="text-xs text-faint">What do you need?</span>
+                  <select value={form.type} onChange={set('type')} className={field}>{PROJECT_TYPES.map((t) => <option key={t}>{t}</option>)}</select>
+                </label>
+                <label className="space-y-1 block">
+                  <span className="text-xs text-faint">Budget (optional)</span>
+                  <select value={form.budget} onChange={set('budget')} className={field}>{BUDGETS.map((b) => <option key={b}>{b}</option>)}</select>
+                </label>
               </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="text-xs font-mono text-faint block">System Category</label>
-                  <select
-                    value={formData.projectType}
-                    onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-surface-2 border border-line text-sm text-ink focus:outline-none focus:border-accent"
-                  >
-                    <option value="Enterprise ERP / Billing">Enterprise ERP & Billing</option>
-                    <option value="Quick-Commerce / Marketplaces">Quick-Commerce & Marketplaces</option>
-                    <option value="Mobility / Fleet Telemetry">Mobility, Cabs & Fleet</option>
-                    <option value="Fintech / Escrow Ledgers">Fintech, Escrow & Wallets</option>
-                    <option value="EdTech / LMS Streaming">EdTech, LMS & Video DRM</option>
-                    <option value="Enterprise AI Workflows">Enterprise AI & Automation</option>
-                    <option value="Custom Dedicated Team">Dedicated Engineering Squad</option>
-                  </select>
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-xs font-mono text-faint block">Estimated Budget Bracket</label>
-                  <select
-                    value={formData.budget}
-                    onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-surface-2 border border-line text-sm text-ink focus:outline-none focus:border-accent"
-                  >
-                    <option value="Under ₹3 Lakhs (< $4k)">Under ₹3 Lakhs (&lt; $4k)</option>
-                    <option value="₹3L - ₹8L ($4k - $10k)">₹3L - ₹8L ($4k - $10k)</option>
-                    <option value="₹8L - ₹20L ($10k - $25k)">₹8L - ₹20L ($10k - $25k)</option>
-                    <option value="₹20L+ Enterprise ($25k+)">{'>'} ₹20L Enterprise ($25k+)</option>
-                  </select>
-                </div>
+              <label className="space-y-1 block">
+                <span className="text-xs text-faint">Project details</span>
+                <textarea required rows={4} value={form.message} onChange={set('message')} placeholder="What should the app or software do? Who will use it? Any deadline?" className={cn(field, 'resize-none')} />
+              </label>
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <button type="submit" className="btn-tactile btn-press btn-press-green flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#128C4A] text-white text-sm font-semibold">
+                  <MessageCircle className="w-4 h-4" /> Send on WhatsApp
+                </button>
+                <button type="button" onClick={send('email')} className="btn-tactile inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-surface-2 border border-line text-ink text-sm font-semibold">
+                  <Send className="w-4 h-4" /> Send by email
+                </button>
               </div>
-
-              <div className="space-y-1">
-                <label className="text-xs font-mono text-faint block">Scope & System Requirements</label>
-                <textarea
-                  rows={4}
-                  required
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Describe your workflows, expected volume, third-party integrations, and timeline..."
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-surface-2 border border-line text-sm text-ink placeholder:text-faint focus:outline-none focus:border-accent resize-none font-mono text-xs leading-relaxed"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="btn-tactile w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-accent text-white font-mono text-xs font-semibold hover:bg-accent/90 shadow-md shadow-accent/20 cursor-pointer pt-3"
-              >
-                <span>Request Technical Blueprint & Commercial Quote</span>
-                <Send className="w-3.5 h-3.5" />
-              </button>
             </form>
           )}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-faint">
+          <span>{site.location.city}, {site.location.country} · {site.location.tzLabel} · Clients across India and abroad</span>
+          <button type="button" onClick={copyEmail} className="inline-flex items-center gap-1.5 hover:text-ink transition-colors">
+            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? 'Email copied' : `Copy ${site.email}`}
+          </button>
         </div>
       </div>
     </>

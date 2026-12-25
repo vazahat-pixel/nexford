@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, Command, MessageCircle, Phone, ArrowUpRight, Sparkles } from 'lucide-react';
 import { site, navLinks, founder } from '@/content/site.config';
 import { cn } from '@/lib/utils';
@@ -12,6 +12,8 @@ export function Navbar({ onOpenPalette }) {
   const whatsappUrl = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
     `Hi ${founder.name.split(' ')[0]}, I would like to discuss an app / software project with Nexford Digital.`,
   )}`;
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 220, damping: 32, restDelta: 0.001 });
   const isActive = (to) => location.pathname === to || (to !== '/' && location.pathname.startsWith(`${to}/`));
 
   return (
@@ -19,6 +21,8 @@ export function Navbar({ onOpenPalette }) {
       data-site-nav
       className="fixed top-0 left-0 right-0 z-50 h-[var(--nav-h)] bg-bg/80 backdrop-blur-xl border-b border-line/70 transition-all shadow-xs"
     >
+      {/* Reading progress: a thin line along the bottom edge of the bar that fills as the page scrolls. */}
+      <motion.div aria-hidden className="absolute left-0 right-0 -bottom-px h-[2px] origin-left bg-gradient-to-r from-[#F97316] via-[#FB923C] to-[#2DD4BF]" style={{ scaleX: progress }} />
       <div className="shell h-full flex items-center justify-between">
         {/* Brand / Logo */}
         <Link

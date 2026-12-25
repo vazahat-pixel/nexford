@@ -64,11 +64,11 @@ export function CompanyPage() {
 
       <section className="stage border-b border-black/20">
         <div className="stage-grid absolute inset-0 -z-[1]" />
-        <div className="shell pt-16 sm:pt-24 pb-14 max-w-4xl space-y-5">
+        <div className="shell pt-10 sm:pt-12 pb-10 max-w-4xl space-y-4">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono text-white/80">
             <ShieldCheck className="w-3.5 h-3.5 text-[#34D399]" /> Company, compliance and trust
           </span>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05] text-white">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.08] text-white">
             The company behind
             <span className="block font-serif italic font-normal text-[#F9B27C]">every Nexford product.</span>
           </h1>
@@ -80,7 +80,7 @@ export function CompanyPage() {
 
       <FounderSection />
 
-      <section className="py-16 sm:py-20 border-b border-line">
+      <section className="py-10 sm:py-12 border-b border-line">
         <div className="shell grid lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 space-y-3">
             <div className="text-xs font-mono text-faint uppercase tracking-wider">Registration</div>
@@ -99,7 +99,7 @@ export function CompanyPage() {
       </section>
 
       {docs.length > 0 && (
-        <section className="py-16 sm:py-20 border-b border-line bg-surface-2/50">
+        <section className="py-10 sm:py-12 border-b border-line bg-surface-2/50">
           <div className="shell space-y-10">
             <div className="max-w-2xl space-y-3">
               <div className="text-xs font-mono text-faint uppercase tracking-wider">Government documents</div>
@@ -113,7 +113,7 @@ export function CompanyPage() {
         </section>
       )}
 
-      <section className="py-16 sm:py-20 border-b border-line">
+      <section className="py-10 sm:py-12 border-b border-line">
         <div className="shell space-y-10">
           <div className="max-w-2xl space-y-3">
             <div className="text-xs font-mono text-faint uppercase tracking-wider">Working together</div>
@@ -132,7 +132,7 @@ export function CompanyPage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section className="py-10 sm:py-12">
         <div className="shell grid md:grid-cols-3 gap-5">
           {clientRegions.map((r, i) => {
             const I = REGION_ICON[r.id];

@@ -356,6 +356,8 @@ export const DEFAULTS = {
     ],
     room: 'Society Committee',
     members: '248 members · 12 online',
+    pinned: 'Maintenance for January is due by the 10th. Pay in the app.',
+    tabs: ['Chats', 'Notices', 'Payments', 'Profile'],
     messages: [
       { from: 'Secretary', text: 'Water tank cleaning is planned this Sunday, 10 AM to 2 PM.', time: '9:30' },
       { me: true, text: 'Will there be a water cut in Tower B?', time: '9:32' },

@@ -24,6 +24,10 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          // Keep Vite's tiny shared helpers with React, which every page loads.
+          // Otherwise Rollup pulls them into the first manual chunk that uses them
+          // (it was 'three'), and the entry then preloads the whole 3D library.
+          if (id.includes('vite/preload-helper') || id.includes('commonjsHelpers') || id.includes('vite/modulepreload-polyfill')) return 'react';
           if (!id.includes('node_modules')) return undefined;
           if (/[\\/](three|@react-three|three-stdlib|troika|maath|meshline|camera-controls|@monogrid)[\\/]/.test(id)) return 'three';
           if (/[\\/](react|react-dom|scheduler|react-router|react-router-dom|@remix-run)[\\/]/.test(id)) return 'react';

@@ -53,8 +53,8 @@ export function FounderChip({ tone = 'light', className, showCraft = false }) {
 /** Full founder section: the studio's face. */
 export function FounderSection({ compact = false }) {
   return (
-    <section className="py-20 sm:py-28 border-b border-line relative overflow-hidden">
-      <div className="shell grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+    <section className="py-12 sm:py-14 border-b border-line relative overflow-hidden">
+      <div className="shell grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -62,7 +62,7 @@ export function FounderSection({ compact = false }) {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-5"
         >
-          <div className="stage rounded-[28px] p-8 sm:p-10 aspect-[4/5] max-w-[440px] mx-auto flex flex-col justify-between">
+          <div className="stage rounded-[22px] p-6 sm:p-7 aspect-[4/5] max-w-[320px] mx-auto flex flex-col justify-between">
             <div className="stage-grid absolute inset-0 -z-[1]" />
             <div className="flex items-center justify-between text-[11px] font-mono text-white/50">
               <span>FOUNDER · {site.name.toUpperCase()}</span>
@@ -72,11 +72,11 @@ export function FounderSection({ compact = false }) {
               <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 40, ease: 'linear' }} className="rounded-full p-[3px]" style={{ background: 'conic-gradient(from 0deg, #F97316, transparent 30%, #0EA5B7 60%, transparent 80%, #F97316)' }}>
                 <div className="rounded-full bg-[#0B0C11] p-2">
                   <motion.div animate={{ rotate: -360 }} transition={{ repeat: Infinity, duration: 40, ease: 'linear' }}>
-                    <FounderMonogram size={150} />
+                    <FounderMonogram size={104} />
                   </motion.div>
                 </div>
               </motion.div>
-              <div className="mt-7 font-display text-3xl sm:text-4xl font-semibold text-white tracking-tight">{founder.name}</div>
+              <div className="mt-5 font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">{founder.name}</div>
               <div className="mt-1.5 text-sm text-white/70">{founder.title}</div>
               <div className="mt-1 text-[11px] font-mono text-white/40 tracking-wide">{founder.craft}</div>
             </div>
@@ -84,15 +84,15 @@ export function FounderSection({ compact = false }) {
           </div>
         </motion.div>
 
-        <div className="lg:col-span-7 space-y-7">
+        <div className="lg:col-span-7 space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-xs font-mono font-medium text-accent-text">
             THE PERSON BEHIND NEXFORD
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-ink font-display leading-[1.08]">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-ink font-display leading-[1.1]">
             You work directly with <span className="font-serif italic font-normal text-accent-text">{founder.name}</span>.
           </h2>
           {founder.bio.map((p) => (
-            <p key={p} className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl">{p}</p>
+            <p key={p} className="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">{p}</p>
           ))}
           {!compact && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-2xl">
@@ -123,7 +123,7 @@ export function FounderSection({ compact = false }) {
               href={whatsappLink(`Hi ${founder.name.split(' ')[0]}, I would like to discuss a project with Nexford Digital.`)}
               target="_blank"
               rel="noreferrer"
-              className="btn-tactile btn-shimmer inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#128C4A] text-white text-sm font-semibold shadow-lg shadow-emerald-700/20"
+              className="btn-tactile btn-press btn-press-green btn-shimmer inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#128C4A] text-white text-sm font-semibold"
             >
               <MessageCircle className="w-4 h-4" />
               Message {founder.name.split(' ')[0]} on WhatsApp

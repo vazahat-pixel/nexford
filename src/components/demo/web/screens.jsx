@@ -104,6 +104,17 @@ function Table({ cols, rows, statusCol, delay = 0.2, highlight }) {
   );
 }
 
+function Pager({ shown, app }) {
+  return (
+    <div className="h-[40px] px-4 border-t border-black/5 flex items-center justify-between text-[11px] font-semibold text-black/45">
+      <span>Showing 1–{shown} · sorted by latest</span>
+      <span className="flex items-center gap-1">
+        {['‹', '1', '2', '3', '›'].map((x) => <span key={x} className="w-6 h-6 rounded-[7px] flex items-center justify-center" style={x === '1' ? { background: app.g1, color: '#fff' } : { background: '#F2F4F7' }}>{x}</span>)}
+      </span>
+    </div>
+  );
+}
+
 function Bars({ values, app, h = 150, labels }) {
   return (
     <div className="flex items-end gap-2.5 px-4 pb-3 pt-4" style={{ height: h }}>
@@ -193,7 +204,7 @@ export function ErpWeb({ app, step }) {
       {step === 2 && (
         <Scene k="e2" className="p-6 flex gap-5">
           <Toast show>{d.savedToast}</Toast>
-          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="w-[470px] h-[560px] bg-white shadow-2xl border border-black/10 p-7 text-[11px]">
+          <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }} className="w-[470px] h-[454px] overflow-hidden bg-white shadow-2xl border border-black/10 p-6 text-[11px]">
             <div className="flex justify-between">
               <div className="leading-tight"><div className="text-[15px] font-extrabold">{d.company}</div><div className="text-black/50">{d.companyAddr}</div><div className="text-black/50">GSTIN: {d.gstin}</div></div>
               <div className="text-right"><div className="text-[13px] font-extrabold" style={{ color: app.g1 }}>{d.docTitle}</div><div className="text-black/50">{d.invoiceNo} · {d.date}</div></div>
@@ -221,6 +232,7 @@ export function ErpWeb({ app, step }) {
       {step === 3 && (
         <Scene k="e3" className="p-6 space-y-4">
           <div className="flex gap-2">{d.report.filters.map((f, i) => <span key={f} className="h-[32px] px-3 rounded-[10px] text-[12px] font-bold flex items-center" style={i === 0 ? { background: app.g1, color: '#fff' } : { background: '#fff', border: '1px solid #0001' }}>{f}</span>)}</div>
+          <div className="grid grid-cols-4 gap-4">{d.kpis.map(([l, v, dl], i) => <Kpi key={l} label={l} value={v} delta={dl} app={app} i={i} />)}</div>
           <Panel title={d.report.title} right={<span className="text-[11px] font-bold" style={{ color: app.g1 }}>Export Excel · PDF</span>}>
             <Table cols={d.report.cols} rows={d.report.rows} />
           </Panel>
@@ -247,7 +259,8 @@ export function DashboardWeb({ app, step }) {
       {(step === 1 || step === 2) && (
         <Scene k={`d${step === 1 ? 1 : 1}`} className="p-6">
           <div className="flex gap-2 mb-4">{d.table.filters.map((f, i) => <span key={f} className="h-[32px] px-3 rounded-[10px] text-[12px] font-bold flex items-center" style={i === 0 ? { background: app.g1, color: '#fff' } : { background: '#fff', border: '1px solid #0001' }}>{f}</span>)}</div>
-          <Panel><Table cols={d.table.cols} rows={d.table.rows} statusCol={d.table.statusCol} highlight={step === 2 ? 1 : undefined} /></Panel>
+          <div className="grid grid-cols-4 gap-4 mb-4">{d.kpis.map(([l, v, dl], i) => <Kpi key={l} label={l} value={v} delta={dl} app={app} i={i} />)}</div>
+          <Panel><Table cols={d.table.cols} rows={d.table.rows} statusCol={d.table.statusCol} highlight={step === 2 ? 1 : undefined} /><Pager shown={d.table.rows.length} app={app} /></Panel>
           {step === 2 && (
             <motion.div initial={{ x: 380 }} animate={{ x: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 28, delay: 0.2 }} className="absolute top-0 right-0 bottom-0 w-[360px] bg-white border-l border-black/10 shadow-2xl p-5 space-y-4">
               <div className="leading-tight"><div className="text-[11px] text-black/45 font-semibold">{d.drawer.kicker}</div><div className="text-[17px] font-extrabold">{d.drawer.title}</div></div>
@@ -340,7 +353,18 @@ export function CrmWeb({ app, step }) {
               </React.Fragment>
             ))}
           </div>
-          <div className="mt-8 grid grid-cols-3 gap-4">{d.flowStats.map(([l, v], i) => <Kpi key={l} label={l} value={v} app={app} i={i} />)}</div>
+          <div className="mt-6 grid grid-cols-3 gap-4">{d.flowStats.map(([l, v], i) => <Kpi key={l} label={l} value={v} app={app} i={i} />)}</div>
+          <Panel title="Recent runs" right={<span className="text-[11px] font-bold text-[#067647] flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#12B76A] animate-pulse" />Live</span>} className="mt-4">
+            {d.cards.flat().slice(0, 3).map(([n], i) => (
+              <motion.div key={n} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2 + i * 0.15 }} className="px-4 py-2 border-t border-black/5 first:border-0 flex items-center gap-3 text-[12px]">
+                <Zap className="w-3.5 h-3.5 shrink-0" style={{ color: app.g1 }} />
+                <span className="font-bold w-[200px] truncate">{n}</span>
+                <span className="flex-1 text-black/55 truncate">{(d.flow[2] || d.flow[1])[1]}</span>
+                <span className="text-[11px] text-black/40 w-[70px]">{['just now', '6 min ago', '18 min ago'][i]}</span>
+                <Status s="Completed" />
+              </motion.div>
+            ))}
+          </Panel>
         </Scene>
       )}
       {step === 3 && (
@@ -387,12 +411,12 @@ export function DispatchWeb({ app, step }) {
       {step < 3 ? (
         <Scene k={`ds${step}`} className="flex">
           <div className="relative flex-1">
-            <MiniMap app={app} height={602} route="a" vehicle={mod === 'Taxi' ? 'car' : mod === 'Porter' ? 'truck' : 'bike'} duration={8} />
+            <MiniMap app={app} height={502} route="a" vehicle={mod === 'Taxi' ? 'car' : mod === 'Porter' ? 'truck' : 'bike'} duration={8} />
             <div className="absolute inset-0 pointer-events-none">
-              <MiniMap app={{ ...app, g1: app.g2 }} height={602} route="b" vehicle="bike" duration={10} bare />
+              <MiniMap app={{ ...app, g1: app.g2 }} height={502} route="b" vehicle="bike" duration={10} bare />
             </div>
             <div className="absolute inset-0 opacity-80 pointer-events-none">
-              <MiniMap app={{ ...app, g1: '#7A5AF8', g2: '#7A5AF8' }} height={602} route="c" vehicle="car" duration={12} bare />
+              <MiniMap app={{ ...app, g1: '#7A5AF8', g2: '#7A5AF8' }} height={502} route="c" vehicle="car" duration={12} bare />
             </div>
             <div className="absolute top-4 left-4 flex gap-3">
               {d.kpis[mod].map(([l, v], i) => (
@@ -452,7 +476,7 @@ export function StoreWeb({ app, step }) {
       <div className="flex-1 relative overflow-hidden">
         {step === 0 && (
           <Scene k="sw0" className="p-8 space-y-6">
-            <div className="rounded-[22px] h-[240px] px-12 flex items-center justify-between text-white overflow-hidden relative" style={{ background: grad(app, 120) }}>
+            <div className="rounded-[22px] h-[220px] px-12 flex items-center justify-between text-white overflow-hidden relative" style={{ background: grad(app, 120) }}>
               <div className="relative z-10 max-w-[420px]">
                 <div className="text-[12px] font-bold uppercase tracking-[0.2em] text-white/75">{d.hero.kicker}</div>
                 <div className="text-[38px] font-extrabold leading-[1.05] mt-2">{d.hero.title}</div>
@@ -463,7 +487,7 @@ export function StoreWeb({ app, step }) {
             <div className="grid grid-cols-4 gap-5">
               {d.products.map((pr, i) => (
                 <motion.div key={pr.name} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.08 }} className="rounded-[16px] bg-white border border-black/5 overflow-hidden">
-                  <div className="h-[150px] flex items-center justify-center text-[64px]" style={{ background: pr.bg }}>{pr.emoji}</div>
+                  <div className="h-[138px] flex items-center justify-center text-[60px]" style={{ background: pr.bg }}>{pr.emoji}</div>
                   <div className="p-3"><div className="text-[13px] font-bold">{pr.name}</div><div className="text-[13px]"><span className="font-extrabold">{pr.price}</span> <span className="text-black/35 line-through text-[11px]">{pr.mrp}</span></div></div>
                 </motion.div>
               ))}
@@ -472,7 +496,7 @@ export function StoreWeb({ app, step }) {
         )}
         {step === 1 && (
           <Scene k="sw1" className="p-8 grid grid-cols-2 gap-10">
-            <div className="rounded-[22px] h-[520px] flex items-center justify-center text-[180px]" style={{ background: p.bg }}><motion.span initial={{ scale: 0.85 }} animate={{ scale: 1 }}>{p.emoji}</motion.span></div>
+            <div className="rounded-[22px] h-[430px] flex items-center justify-center text-[180px]" style={{ background: p.bg }}><motion.span initial={{ scale: 0.85 }} animate={{ scale: 1 }}>{p.emoji}</motion.span></div>
             <div className="pt-4">
               <div className="text-[12px] font-bold uppercase tracking-wider text-black/45">{d.collection}</div>
               <div className="text-[30px] font-extrabold leading-tight mt-1">{p.name}</div>
@@ -514,7 +538,11 @@ export function StoreWeb({ app, step }) {
               <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.2 }} className="w-20 h-20 rounded-full flex items-center justify-center mx-auto text-white" style={{ background: grad(app) }}><Check className="w-10 h-10" /></motion.span>
               <div className="text-[26px] font-extrabold mt-5">{d.successTitle}</div>
               <div className="text-[14px] text-black/55 mt-1">{d.successSub}</div>
-              <div className="mt-6 inline-flex gap-3">{d.successActions.map((a) => <span key={a} className="h-[42px] px-5 rounded-[12px] border border-black/10 bg-white text-[13px] font-bold flex items-center">{a}</span>)}</div>
+              <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mt-6 mx-auto w-[440px] rounded-[16px] bg-white border border-black/5 shadow-[0_8px_30px_-16px_rgba(0,0,0,0.25)] p-4 text-left space-y-2.5">
+                {d.products.slice(0, 2).map((pr) => <div key={pr.name} className="flex items-center gap-3"><span className="w-10 h-10 rounded-[10px] flex items-center justify-center text-[20px]" style={{ background: pr.bg }}>{pr.emoji}</span><span className="flex-1 text-[12.5px] font-semibold">{pr.name}</span><span className="text-[12.5px] font-bold">{pr.price}</span></div>)}
+                <div className="flex justify-between border-t border-black/5 pt-2.5 text-[13px] font-extrabold"><span>Paid by UPI</span><span>{d.summary[d.summary.length - 1][1]}</span></div>
+              </motion.div>
+              <div className="mt-5 inline-flex gap-3">{d.successActions.map((a) => <span key={a} className="h-[42px] px-5 rounded-[12px] border border-black/10 bg-white text-[13px] font-bold flex items-center">{a}</span>)}</div>
             </div>
           </Scene>
         )}
@@ -541,7 +569,7 @@ export function LmsWeb({ app, step }) {
       {step === 1 && (
         <Scene k="lm1" className="p-6 grid grid-cols-[1fr_300px] gap-5">
           <div>
-            <div className="relative h-[400px] rounded-[16px] bg-[#0F1117] overflow-hidden flex items-center justify-center">
+            <div className="relative h-[340px] rounded-[16px] bg-[#0F1117] overflow-hidden flex items-center justify-center">
               <div className="absolute inset-0" style={{ background: `radial-gradient(50% 60% at 30% 40%, ${app.g1}55, transparent), radial-gradient(40% 50% at 80% 70%, ${app.g2}55, transparent)` }} />
               <span className="relative w-16 h-16 rounded-full bg-white/15 backdrop-blur flex items-center justify-center"><Play className="w-7 h-7 text-white fill-white" /></span>
               <motion.span className="absolute text-[11px] font-mono text-white/30" animate={{ x: [-200, 150, -80], y: [-120, 60, 140] }} transition={{ repeat: Infinity, duration: 8 }}>{d.watermark}</motion.span>
@@ -617,8 +645,14 @@ export function HrmsWeb({ app, step }) {
         </Scene>
       )}
       {step === 1 && (
-        <Scene k="hr1" className="p-6">
-          <Panel><Table cols={d.peopleCols || ['Employee', 'Department', 'Shift', 'Check-in', 'Status', 'CTC']} rows={d.people} statusCol={4} /></Panel>
+        <Scene k="hr1" className="p-6 space-y-4">
+          <div className="flex items-center gap-2">
+            {['All', ...[...new Set(d.people.map((r) => r[1]))].slice(0, 3)].map((f, i) => <span key={f} className="h-[32px] px-3 rounded-[10px] text-[12px] font-bold flex items-center" style={i === 0 ? { background: app.g1, color: '#fff' } : { background: '#fff', border: '1px solid #0001' }}>{f}</span>)}
+            <span className="ml-auto h-[32px] px-3 rounded-[10px] bg-white border border-black/10 text-[12px] font-bold flex items-center gap-1.5"><FileText className="w-3.5 h-3.5" />Export</span>
+            <span className="h-[32px] px-3 rounded-[10px] text-white text-[12px] font-bold flex items-center gap-1.5" style={{ background: grad(app, 100) }}><Plus className="w-3.5 h-3.5" />Add new</span>
+          </div>
+          <Panel><Table cols={d.peopleCols || ['Employee', 'Department', 'Shift', 'Check-in', 'Status', 'CTC']} rows={d.people} statusCol={4} /><Pager shown={d.people.length} app={app} /></Panel>
+          <div className="grid grid-cols-4 gap-4">{d.kpis.map(([l, v, dl], i) => <Kpi key={l} label={l} value={v} delta={dl} app={app} i={i} />)}</div>
         </Scene>
       )}
       {step === 2 && (
@@ -648,6 +682,7 @@ export function HrmsWeb({ app, step }) {
       {step === 3 && (
         <Scene k="hr3" className="p-6 space-y-3">
           <Toast show>{d.approveToast || 'Leave approved · employee notified on app'}</Toast>
+          <div className="flex gap-2">{[`Pending · ${d.approvals.length - 1}`, 'Approved', 'Rejected', 'All'].map((f, i) => <span key={f} className="h-[32px] px-3 rounded-[10px] text-[12px] font-bold flex items-center" style={i === 0 ? { background: app.g1, color: '#fff' } : { background: '#fff', border: '1px solid #0001' }}>{f}</span>)}</div>
           {d.approvals.map(([n, t, dates], i) => (
             <motion.div key={n} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.1 }} className="rounded-[14px] bg-white border border-black/5 p-4 flex items-center gap-4">
               <span className="w-10 h-10 rounded-full text-white font-extrabold text-[13px] flex items-center justify-center" style={{ background: grad(app) }}>{n.split(' ').map((w) => w[0]).join('')}</span>
@@ -655,6 +690,16 @@ export function HrmsWeb({ app, step }) {
               {i === 0 ? <Status s="Approved" /> : <><span className="h-[32px] px-3 rounded-[9px] border border-black/10 text-[12px] font-bold flex items-center">Reject</span><span className="h-[32px] px-3 rounded-[9px] text-white text-[12px] font-bold flex items-center" style={{ background: app.g1 }}>Approve</span></>}
             </motion.div>
           ))}
+          <Panel title="Requests this week" right={<span className="text-[11px] font-bold text-black/40">Synced with calendar</span>}>
+            <div className="p-4 grid grid-cols-6 gap-3">
+              {[['Mon', 1], ['Tue', 3], ['Wed', 2], ['Thu', 0], ['Fri', 4], ['Sat', 1]].map(([day, n], i) => (
+                <div key={day} className="rounded-[10px] bg-[#F5F6F8] px-3 py-2">
+                  <div className="text-[10.5px] font-bold text-black/45">{day}</div>
+                  <div className="flex items-end justify-between mt-1"><span className="text-[16px] font-extrabold tabular-nums">{n}</span><motion.span className="w-1.5 rounded-full" style={{ background: app.g1 }} initial={{ height: 0 }} animate={{ height: 4 + n * 5 }} transition={{ delay: 0.4 + i * 0.06 }} /></div>
+                </div>
+              ))}
+            </div>
+          </Panel>
         </Scene>
       )}
     </Shell>
@@ -717,6 +762,10 @@ export function WebsiteWeb({ app, step }) {
                 </motion.div>
               ))}
             </div>
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="mt-6 rounded-[20px] px-7 py-5 flex items-center justify-between text-white" style={{ background: grad(app, 110) }}>
+              <div><div className="text-[18px] font-extrabold">{d.formTitle}</div><div className="text-[12.5px] text-white/75 mt-0.5">{d.formPoints[0]}</div></div>
+              <span className="h-[44px] px-5 rounded-full bg-white text-[13px] font-extrabold flex items-center gap-2 shrink-0" style={{ color: app.g1 }}>{d.cta}<ArrowRight className="w-4 h-4" /></span>
+            </motion.div>
           </Scene>
         )}
         {step === 2 && (

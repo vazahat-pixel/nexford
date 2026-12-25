@@ -25,10 +25,10 @@ export const site = {
   },
 
   availability: 'Taking new projects for Q1 2027',
-  // TODO_CONFIRM: replace with the real business email, phone and WhatsApp number before going live.
-  email: 'contact@nexforddigital.com',
-  phone: '+91 91799 00000',
-  whatsapp: '919179900000',
+  email: 'wazahatqureshi4@gmail.com',
+  phone: '+91 98276 07086',
+  // International format without '+' for wa.me links.
+  whatsapp: '919827607086',
   linkedin: 'https://linkedin.com/company/nexford-digital',
   github: 'https://github.com/nexford-digital',
 

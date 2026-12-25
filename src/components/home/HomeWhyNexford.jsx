@@ -125,7 +125,7 @@ export function HomeWhyNexford() {
               href={`tel:+${site.whatsapp}`}
               className="btn-tactile inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-surface-1 hover:bg-surface-2 border border-line text-xs sm:text-sm font-mono text-ink font-medium shadow-xs"
             >
-              <span>Call: +91 91799 00000</span>
+              <span>Call: {site.phone}</span>
             </a>
           </div>
         </div>
