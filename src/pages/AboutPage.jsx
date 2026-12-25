@@ -49,9 +49,9 @@ export function AboutPage() {
               <div className="text-muted mt-1">{site.education.degree} ({site.education.institution})</div>
             </div>
             <div className="p-4 rounded-lg bg-surface-2 border border-line">
-              <div className="text-faint uppercase text-[10px] mb-1">Scale & Delivery Track Record</div>
-              <div className="text-ink font-medium text-sm">{customSolutions.length}+ Custom Systems Engineered</div>
-              <div className="text-muted mt-1">2-4 Weeks MVP Delivery SLA</div>
+              <div className="text-faint uppercase text-[10px] mb-1">What we build and how</div>
+              <div className="text-ink font-medium text-sm">{customSolutions.length} solution types we build</div>
+              <div className="text-muted mt-1">Written scope, fixed quote, milestone delivery</div>
             </div>
           </div>
         </section>

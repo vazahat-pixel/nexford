@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2, Eye, Sparkles } from 'lucide-react';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { Tag } from '@/components/ui/Tag';
-import { CrosshairGroup } from '@/components/ui/Crosshair';
 import { ProjectMockup } from '@/components/projects/ProjectMockup';
 import { cn, pad } from '@/lib/utils';
 
@@ -13,24 +12,22 @@ export function ProjectCard({ project, featured = false, className }) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
       viewport={{ once: true, margin: '-40px' }}
-      whileHover={{ y: -6, transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] } }}
       className={cn(
-        'group relative glass-card rounded-2xl transition-all duration-300 border border-line/80 hover:border-accent/40 hover:shadow-2xl hover:shadow-indigo-500/10 flex flex-col justify-between overflow-hidden',
+        'group relative bg-white rounded-[18px] pop pop-hover flex flex-col justify-between overflow-hidden',
         featured ? 'p-6 sm:p-7' : 'p-5 sm:p-6',
         className,
       )}
       data-cursor="INSPECT"
     >
-      <CrosshairGroup />
-
+      
       <div>
         {/* Header: Rank + Status + Link */}
         <div className="flex items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2.5">
-            <span className="font-mono text-xs font-semibold text-accent-text bg-accent/10 px-2 py-0.5 rounded border border-accent/20">
+            <span className="font-jakarta text-xs font-extrabold text-ink bg-sun px-2 py-0.5 rounded-full border-2 border-plum">
               // {pad(project.rank)}
             </span>
             <StatusBadge status={project.status} />
@@ -38,7 +35,7 @@ export function ProjectCard({ project, featured = false, className }) {
 
           <Link
             to={`/projects/${project.slug}`}
-            className="w-9 h-9 rounded-full bg-surface-1 border border-line flex items-center justify-center text-muted group-hover:text-white group-hover:border-accent group-hover:bg-accent transition-all duration-300 shrink-0 shadow-xs"
+            className="w-9 h-9 rounded-full bg-accent border-2 border-plum flex items-center justify-center text-white transition-transform duration-200 group-hover:rotate-12 shrink-0"
             aria-label={`View ${project.name} case study`}
           >
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -47,7 +44,7 @@ export function ProjectCard({ project, featured = false, className }) {
 
         {/* Visual Screenshot or Mockup Preview with Lightbox Inspector */}
         {hasMockup && (
-          <div className="mb-5 overflow-hidden rounded-xl border border-line/60 shadow-md group-hover:border-accent/40 transition-colors">
+          <div className="mb-5 overflow-hidden rounded-[12px] border-2 border-plum">
             <ProjectMockup
               src={project.cover.src}
               mockup={project.cover.mockup}
@@ -57,14 +54,14 @@ export function ProjectCard({ project, featured = false, className }) {
         )}
 
         {/* Title & Descriptor */}
-        <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-ink mb-1 group-hover:text-accent-text transition-colors">
+        <h3 className="text-xl sm:text-2xl font-jakarta font-extrabold tracking-tight text-ink mb-1">
           <Link to={`/projects/${project.slug}`} className="focus:outline-none">
             {project.name}
           </Link>
         </h3>
 
         {project.publicDescriptor && (
-          <p className="text-xs sm:text-sm font-semibold text-accent-2 mb-3">
+          <p className="text-xs sm:text-sm font-semibold text-accent-text mb-3">
             {project.publicDescriptor}
           </p>
         )}
@@ -84,7 +81,7 @@ export function ProjectCard({ project, featured = false, className }) {
               {project.modules.slice(0, 4).map((mod, i) => (
                 <span
                   key={i}
-                  className="px-2 py-0.5 rounded text-[11px] font-mono bg-surface-2 text-muted border border-line hover:text-ink hover:border-line-strong transition-colors"
+                  className="px-2 py-0.5 rounded-full text-[11px] font-mono bg-lilac text-ink border border-plum/30"
                 >
                   {mod.name}
                 </span>
