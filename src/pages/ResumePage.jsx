@@ -44,7 +44,7 @@ export function ResumePage() {
         </div>
 
         {/* Agency Deck Printable Container */}
-        <div className="surface p-8 sm:p-12 rounded-2xl relative space-y-10 print-plain bg-[#0E0E12]">
+        <div className="bg-white pop-lg p-8 sm:p-12 rounded-[22px] relative space-y-10 print-plain">
           {/* Header */}
           <header className="border-b border-line pb-6 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -65,11 +65,11 @@ export function ResumePage() {
             </p>
 
             <div className="flex flex-wrap gap-4 pt-2 text-xs font-mono text-faint">
-              <span className="text-accent-2 font-medium">⚡ {customSolutions.length}+ Custom Systems Built</span>
+              <span className="text-accent-text font-medium">{customSolutions.length} solution types we build</span>
               <span>•</span>
-              <span className="text-emerald-400 font-medium">🛡️ 100% Production-Grade Architecture</span>
+              <span className="text-emerald-700 font-medium">Written scope and fixed quote</span>
               <span>•</span>
-              <span>🚀 2-4 Weeks MVP Delivery SLA</span>
+              <span>Milestone-based delivery</span>
             </div>
           </header>
 
@@ -135,7 +135,7 @@ export function ResumePage() {
           {/* 50+ Custom Solutions Summary */}
           <section className="space-y-3 border-t border-line pt-6">
             <h2 className="text-xs font-mono uppercase tracking-wider text-accent-text font-semibold">
-              50+ Custom Enterprise Solutions Capabilities
+              Custom solutions we build
             </h2>
             <p className="text-xs text-muted leading-relaxed">
               Nexford Digital delivers custom proprietary software across 7 core domains: ERP & GST Invoicing, Hyperlocal Commerce & 10-Min Dark Stores, Mobility & Dispatch Radars, Fintech Wallets & Escrow Ledgers, DRM Video LMS, Healthcare Portals, and Enterprise AI Agents.

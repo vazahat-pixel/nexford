@@ -1,57 +1,79 @@
 /*
-  Design tokens: Nexford Digital, "cinematic studio" grade.
-  Light ivory paper for reading, deep graded stages for product demos.
+  Design tokens: Nexford Digital, "Nexford Pop".
+  Warm cream paper, plum-ink outlines and hard shadows, vivid orange as the brand,
+  sunny gold for highlights, grape and mint for colour bands.
   Hex values are the source of truth; the -rgb twins let Tailwind apply alpha.
 
-  Contrast (WCAG 2.x AA on --bg #F6F3EE):
-  - text #121110 ~ 17:1, muted #55514A ~ 7.4:1, faint #6A6558 ~ 5.3:1
-  - accent-text #B43C05 ~ 5.6:1, accent-2 #0E6E86 ~ 5.4:1
+  Contrast (WCAG 2.x AA on --bg #FFF8EE):
+  - text #1C1424 ~ 17:1, muted #574C5C ~ 7.6:1, faint #6B606F ~ 5.6:1
+  - accent-text #B93A05 ~ 5.5:1, grape #5A3BEF ~ 6.1:1
 */
 :root {
-  --bg: #F6F3EE;
+  --bg: #FFF8EE;
   --surface-1: #FFFFFF;
-  --surface-2: #EFEBE4;
-  --surface-3: #E6E0D6;
-  --border: #E3DDD2;
-  --border-strong: #CFC6B5;
-  --text: #121110;
-  --text-muted: #55514A;
-  --text-faint: #6A6558;
-  --accent: #EA580C;
-  --accent-text: #B43C05;
-  --accent-soft: rgba(234, 88, 12, 0.08);
-  --accent-2: #0E6E86;
-  --success: #15803D;
+  --surface-2: #FFF0DD;
+  --surface-3: #FCE4C6;
+  --border: #EEDFCB;
+  --border-strong: #D9C4A6;
+  --text: #1C1424;
+  --text-muted: #574C5C;
+  --text-faint: #6B606F;
+  --accent: #FF5A1F;
+  --accent-text: #B93A05;
+  --accent-soft: rgba(255, 90, 31, 0.1);
+  --accent-2: #5A3BEF;
+  --success: #0E9F6E;
   --warning: #B45309;
-  --grid-line: #E8E2D6;
+  --grid-line: #F1E4D2;
 
-  /* Stage = the dark, colour-graded backdrop behind device demos */
-  --stage: #0B0C11;
-  --stage-2: #13151D;
-  --grade-warm: #F97316;
-  --grade-cool: #0EA5B7;
+  /* Pop palette */
+  --sun: #FFC93C;
+  --grape: #6A4BFF;
+  --mint: #16C08C;
+  --rose: #FF5C8A;
+  --sky: #3B8CFF;
+  --peach: #FFE2CC;
+  --lilac: #E8E1FF;
+  --mint-soft: #D4F6E8;
+  --sun-soft: #FFF1C2;
 
-  --bg-rgb: 246 243 238;
+  /* Stage = the dark plum band behind device demos */
+  --stage: #1C1424;
+  --stage-2: #2A1F35;
+  --grade-warm: #FF5A1F;
+  --grade-cool: #6A4BFF;
+
+  --bg-rgb: 255 248 238;
   --surface-1-rgb: 255 255 255;
-  --surface-2-rgb: 239 235 228;
-  --surface-3-rgb: 230 224 214;
-  --border-rgb: 227 221 210;
-  --border-strong-rgb: 207 198 181;
-  --text-rgb: 18 17 16;
-  --text-muted-rgb: 85 81 74;
-  --text-faint-rgb: 106 101 88;
-  --accent-rgb: 234 88 12;
-  --accent-text-rgb: 180 60 5;
-  --accent-2-rgb: 14 110 134;
-  --success-rgb: 21 128 61;
+  --surface-2-rgb: 255 240 221;
+  --surface-3-rgb: 252 228 198;
+  --border-rgb: 238 223 203;
+  --border-strong-rgb: 217 196 166;
+  --text-rgb: 28 20 36;
+  --text-muted-rgb: 87 76 92;
+  --text-faint-rgb: 107 96 111;
+  --accent-rgb: 255 90 31;
+  --accent-text-rgb: 185 58 5;
+  --accent-2-rgb: 90 59 239;
+  --success-rgb: 14 159 110;
   --warning-rgb: 180 83 9;
-  --stage-rgb: 11 12 17;
+  --stage-rgb: 28 20 36;
+  --sun-rgb: 255 201 60;
+  --grape-rgb: 106 75 255;
+  --mint-rgb: 22 192 140;
+  --rose-rgb: 255 92 138;
+  --sky-rgb: 59 140 255;
+  --peach-rgb: 255 226 204;
+  --lilac-rgb: 232 225 255;
+  --mint-soft-rgb: 212 246 232;
+  --sun-soft-rgb: 255 241 194;
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   --nav-h: 68px;
   --gutter: clamp(16px, 4vw, 48px);

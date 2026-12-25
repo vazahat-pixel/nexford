@@ -6,12 +6,18 @@ import { apps, APP_CATEGORIES } from '@/content/apps';
 import { site } from '@/content/site.config';
 import { AppCard } from '@/components/products/ProductCards';
 import { FounderChip } from '@/components/brand/Founder';
-import { cn } from '@/lib/utils';
+import { Hl, FilterBar, StatSticker } from '@/components/ui/Pop';
 
 export function AppsPage() {
   const [cat, setCat] = useState('all');
   const list = useMemo(() => (cat === 'all' ? apps : apps.filter((a) => a.category === cat)), [cat]);
-  const counts = useMemo(() => Object.fromEntries(APP_CATEGORIES.map((c) => [c.id, apps.filter((a) => a.category === c.id).length])), []);
+  const filters = useMemo(
+    () => [
+      { id: 'all', label: 'All apps', count: apps.length },
+      ...APP_CATEGORIES.map((c) => ({ id: c.id, label: c.label, color: c.g1, count: apps.filter((a) => a.category === c.id).length })),
+    ],
+    [],
+  );
   const panels = apps.reduce((n, a) => n + a.panels.length, 0);
 
   return (
@@ -21,64 +27,35 @@ export function AppsPage() {
         <meta name="description" content={`${apps.length} Android and iOS apps by ${site.name}: taxi, porter, quick commerce, food, services, payments, education and business apps.`} />
       </Helmet>
 
-      <section className="stage border-b border-black/20">
-        <div className="stage-grid absolute inset-0 -z-[1]" />
-        <div className="shell pt-8 sm:pt-12 pb-7 sm:pb-9 grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+      <section className="relative overflow-hidden bg-sun-soft border-b-2 border-plum">
+        <div className="dots absolute inset-0 opacity-50" aria-hidden="true" />
+        <div className="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-accent border-2 border-plum bob-slow hidden md:block" aria-hidden="true" />
+        <div className="shell relative pt-8 sm:pt-12 pb-8 sm:pb-10 grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }} className="lg:col-span-7 space-y-4">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono text-white/80">
-              <Radio className="w-3.5 h-3.5 text-[#F97316]" /> Every screen below is a live demo
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border-2 border-plum shadow-pop-sm text-[12px] font-jakarta font-bold text-ink">
+              <Radio className="w-3.5 h-3.5 text-accent" /> Every screen below is a live demo
             </span>
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.8rem] font-semibold tracking-tight leading-[1.08] text-white">
+            <h1 className="font-display text-[2.1rem] sm:text-5xl lg:text-[3.2rem] font-semibold tracking-tight leading-[1.08] text-ink">
               {apps.length} mobile apps.
-              <span className="block font-serif italic font-normal text-[#F9B27C]">Android and iOS.</span>
+              <span className="block mt-1"><Hl delay={0.3}>Android and iOS.</Hl></span>
             </h1>
-            <p className="text-sm sm:text-base text-white/70 leading-relaxed max-w-2xl">
+            <p className="text-[15px] sm:text-base text-muted leading-relaxed max-w-2xl">
               Taxi, porter, 10-minute grocery, food, services, payments, education and field-sales apps, each with a partner app and an admin panel.
               Every screen below is a live clip. Tap any app for the full flow.
             </p>
-            <FounderChip tone="dark" />
+            <FounderChip />
           </motion.div>
 
-          <div className="lg:col-span-5 grid grid-cols-4 lg:grid-cols-2 gap-2">
-            {[
-              [Smartphone, apps.length, 'apps in this portfolio'],
-              [Layers, panels, 'user, partner and admin panels'],
-              [Apple, '2', 'platforms: Android and iOS'],
-              [Radio, APP_CATEGORIES.length, 'industries'],
-            ].map(([I, v, l]) => (
-              <div key={l} className="stage-card rounded-xl px-3 py-2 flex items-center gap-2.5">
-                <I className="w-4 h-4 text-[#F9B27C] shrink-0 hidden sm:block" />
-                <div className="min-w-0">
-                  <div className="text-lg font-display font-semibold text-white tabular-nums leading-tight">{v}</div>
-                  <div className="text-[10.5px] text-white/55 leading-snug truncate">{l}</div>
-                </div>
-              </div>
-            ))}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            <StatSticker icon={Smartphone} value={apps.length} label="mobile apps" className="bg-white" />
+            <StatSticker icon={Layers} value={panels} label="connected panels" className="bg-mint-soft" tilt />
+            <StatSticker icon={Apple} value="2" label="Android + iOS" className="bg-lilac" />
+            <StatSticker icon={Radio} value={APP_CATEGORIES.length} label="industries" className="bg-peach" />
           </div>
         </div>
       </section>
 
-      <div className="sticky top-[var(--nav-h)] z-30 bg-bg/85 backdrop-blur-xl border-b border-line">
-        <div className="shell py-2.5 flex gap-1.5 overflow-x-auto scrollbar-none" role="tablist" aria-label="Filter apps by category">
-          {[{ id: 'all', label: 'All apps', g1: '#121110' }, ...APP_CATEGORIES].map((c) => {
-            const on = cat === c.id;
-            return (
-              <button
-                key={c.id}
-                type="button"
-                role="tab"
-                aria-selected={on}
-                onClick={() => setCat(c.id)}
-                className={cn('relative shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors', on ? 'text-white border-transparent' : 'text-muted bg-surface-1 border-line hover:text-ink')}
-              >
-                {on && <motion.span layoutId="apps-cat" className="absolute inset-0 rounded-full -z-0" style={{ background: c.id === 'all' ? '#121110' : `linear-gradient(120deg, ${c.g1}, ${c.g2})` }} transition={{ type: 'spring', stiffness: 380, damping: 30 }} />}
-                <span className="relative">{c.label}</span>
-                <span className={cn('relative ml-1.5 tabular-nums', on ? 'text-white/70' : 'text-faint')}>{c.id === 'all' ? apps.length : counts[c.id]}</span>
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <FilterBar items={filters} value={cat} onChange={setCat} label="Filter apps by category" />
 
       <section className="py-6 sm:py-8">
         <div className="shell">

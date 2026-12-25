@@ -6,8 +6,7 @@ import { projects } from '@/content/projects';
 import { customSolutions, solutionCategories } from '@/content/customSolutions';
 import { site } from '@/content/site.config';
 import { ProjectCard } from '@/components/projects/ProjectCard';
-import { Tag } from '@/components/ui/Tag';
-import { CrosshairGroup } from '@/components/ui/Crosshair';
+import { Hl } from '@/components/ui/Pop';
 
 export function ProjectsPage() {
   const [activeTab, setActiveTab] = useState('flagship'); // 'flagship' | 'catalog50'
@@ -58,44 +57,44 @@ export function ProjectsPage() {
   return (
     <>
       <Helmet>
-        <title>Projects & 50+ Custom Enterprise Systems | {site.name}</title>
+        <title>Case studies | {site.name}</title>
         <meta
           name="description"
-          content="Explore Nexford Digital's flagship case studies and comprehensive directory of 50+ custom enterprise systems engineered for scale."
+          content="Nexford Digital case studies with architecture notes, plus a searchable directory of the custom systems we build."
         />
       </Helmet>
 
-      <div className="shell pt-12 sm:pt-16 pb-24 space-y-10">
-        {/* Header */}
-        <div className="space-y-3 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/25 text-xs font-mono text-accent-text">
-            <span>NEXFORD DIGITAL // SYSTEMS PORTFOLIO</span>
-          </div>
-          <h1 className="t-h1 text-ink font-semibold tracking-tight">
-            Flagship Platforms & 50+ Custom Systems
+      <section className="relative overflow-hidden bg-peach border-b-2 border-plum">
+        <div className="dots absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true" />
+        <span className="bob-slow absolute -right-8 top-8 w-36 h-36 rounded-full bg-accent border-2 border-plum pointer-events-none hidden md:block" aria-hidden="true" />
+        <span className="spin-slow absolute right-[20%] bottom-6 w-12 h-12 rounded-[10px] bg-grape border-2 border-plum pointer-events-none hidden lg:block" aria-hidden="true" />
+        <div className="shell relative pt-10 sm:pt-12 pb-10 space-y-4 max-w-3xl">
+          <div className="pop-kicker">Systems portfolio</div>
+          <h1 className="font-display text-[2.3rem] sm:text-5xl lg:text-[3.3rem] font-semibold tracking-tight leading-[1.08] text-ink">
+            Case <Hl delay={0.3}>studies</Hl>
           </h1>
-          <p className="text-sm sm:text-base text-muted leading-relaxed">
-            Curated flagship case studies with full architectural documentation, alongside an interactive directory of 50+ custom enterprise platforms engineered across ERP, Mobility, Commerce, Fintech, EdTech, and AI.
+          <p className="text-sm sm:text-base text-ink/70 leading-relaxed">
+            Detailed case studies with architecture notes, plus a searchable directory of the custom systems we build across ERP, mobility, commerce, fintech, education and AI.
           </p>
         </div>
+      </section>
 
-        {/* Tab Switcher: Flagship vs 50+ Catalog */}
-        <div className="flex items-center gap-2 p-1.5 rounded-xl bg-surface-1 border border-line w-full sm:w-fit">
+      <div className="shell pt-8 sm:pt-10 pb-20 space-y-8">
+        {/* Tab switcher: case studies vs solutions directory */}
+        <div className="flex flex-wrap items-center gap-2.5" role="tablist">
           <button
             onClick={() => {
               setActiveTab('flagship');
               setSelectedCategory('All');
               setSearch('');
             }}
-            className={`flex-1 sm:flex-initial px-5 py-2 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer flex items-center justify-center gap-2 ${
-              activeTab === 'flagship'
-                ? 'bg-accent text-white shadow-md'
-                : 'text-muted hover:text-ink'
-            }`}
+            role="tab"
+            aria-selected={activeTab === 'flagship'}
+            className={`pop-chip px-4 py-2 text-xs ${activeTab === 'flagship' ? 'is-on' : ''}`}
             type="button"
           >
             <Layers className="w-3.5 h-3.5" />
-            <span>Curated Flagship Systems ({projects.length})</span>
+            <span>Case studies ({projects.length})</span>
           </button>
 
           <button
@@ -104,15 +103,13 @@ export function ProjectsPage() {
               setSelectedCategory('All');
               setSearch('');
             }}
-            className={`flex-1 sm:flex-initial px-5 py-2 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer flex items-center justify-center gap-2 ${
-              activeTab === 'catalog50'
-                ? 'bg-accent text-white shadow-md'
-                : 'text-muted hover:text-ink'
-            }`}
+            role="tab"
+            aria-selected={activeTab === 'catalog50'}
+            className={`pop-chip px-4 py-2 text-xs ${activeTab === 'catalog50' ? 'is-on' : ''}`}
             type="button"
           >
-            <Sparkles className="w-3.5 h-3.5 text-accent-2" />
-            <span>50+ Custom Solutions Directory ({customSolutions.length})</span>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Custom solutions directory ({customSolutions.length})</span>
           </button>
         </div>
 
@@ -120,23 +117,23 @@ export function ProjectsPage() {
         {activeTab === 'flagship' && (
           <div className="space-y-8 animate-in fade-in duration-200">
             {/* Filter Bar */}
-            <div className="p-4 sm:p-5 rounded-xl border border-line bg-surface-1/90 space-y-4">
+            <div className="space-y-4">
               <div className="flex flex-col sm:flex-row gap-3">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-faint absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-ink absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search flagship systems by name, module, tech stack..."
-                    className="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-2 border border-line text-xs sm:text-sm font-mono text-ink placeholder:text-faint focus:outline-none focus:border-accent/60 transition-colors"
+                    placeholder="Search case studies by name, module or tech stack"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-[12px] bg-white border-2 border-plum text-xs sm:text-sm text-ink placeholder:text-faint focus:outline-none focus:shadow-[3px_3px_0_0_rgb(var(--accent-rgb))] transition-shadow"
                   />
                 </div>
               </div>
             </div>
 
             <div className="flex items-center justify-between text-xs font-mono text-faint px-1">
-              <span>Showing {filteredFlagship.length} flagship case studies</span>
+              <span>Showing {filteredFlagship.length} case studies</span>
               {search && (
                 <button
                   onClick={() => setSearch('')}
@@ -161,39 +158,40 @@ export function ProjectsPage() {
         {activeTab === 'catalog50' && (
           <div className="space-y-8 animate-in fade-in duration-200">
             {/* Filter & Search Bar */}
-            <div className="p-4 sm:p-5 rounded-xl border border-line bg-surface-1/90 space-y-4">
+            <div className="space-y-4">
               <div className="flex flex-col sm:flex-row gap-3">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-faint absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-ink absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search 50+ solutions by system code (e.g. NX-ERP-01), domain, or capability..."
-                    className="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-2 border border-line text-xs sm:text-sm font-mono text-ink placeholder:text-faint focus:outline-none focus:border-accent/60 transition-colors"
+                    placeholder="Search solutions by system code (e.g. NX-ERP-01), domain or capability..."
+                    className="w-full pl-10 pr-4 py-2.5 rounded-[12px] bg-white border-2 border-plum text-xs sm:text-sm text-ink placeholder:text-faint focus:outline-none focus:shadow-[3px_3px_0_0_rgb(var(--accent-rgb))] transition-shadow"
                   />
                 </div>
               </div>
 
               {/* Category Chips */}
-              <div className="flex items-center gap-1.5 flex-wrap pt-2 border-t border-line/60">
-                <span className="text-[11px] font-mono text-faint mr-1">Domain:</span>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[11px] font-jakarta font-extrabold text-ink/60 mr-1">Domain</span>
                 {solutionCategories.map((cat) => (
-                  <Tag
+                  <button
                     key={cat}
-                    active={selectedCategory === cat}
+                    type="button"
+                    aria-pressed={selectedCategory === cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className="text-[11px]"
+                    className={`pop-chip px-3 py-1 text-[11px] ${selectedCategory === cat ? 'is-on' : ''}`}
                   >
                     {cat}
-                  </Tag>
+                  </button>
                 ))}
               </div>
             </div>
 
             <div className="flex items-center justify-between text-xs font-mono text-faint px-1">
               <span>
-                Showing {filteredCustom.length} of {customSolutions.length} custom enterprise systems
+                Showing {filteredCustom.length} of {customSolutions.length} solution types
               </span>
               {(search || selectedCategory !== 'All') && (
                 <button
@@ -214,13 +212,11 @@ export function ProjectsPage() {
               {filteredCustom.map((sol) => (
                 <div
                   key={sol.code}
-                  className="surface p-6 rounded-xl relative space-y-4 flex flex-col justify-between hover:border-accent/40 transition-all group"
+                  className="bg-white rounded-[18px] pop pop-hover p-5 relative space-y-4 flex flex-col justify-between group"
                 >
-                  <CrosshairGroup />
-
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-accent/10 text-accent-text border border-accent/25">
+                      <span className="px-2 py-0.5 rounded-full font-mono text-[10px] font-bold bg-sun text-ink border-2 border-plum">
                         {sol.code}
                       </span>
                       <span className="text-[11px] font-mono text-faint flex items-center gap-1">
@@ -229,7 +225,7 @@ export function ProjectsPage() {
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-semibold text-ink group-hover:text-accent-text transition-colors">
+                    <h3 className="text-lg font-jakarta font-extrabold text-ink">
                       {sol.title}
                     </h3>
 
@@ -238,12 +234,12 @@ export function ProjectsPage() {
                     </p>
                   </div>
 
-                  <div className="space-y-3 pt-3 border-t border-line/70">
+                  <div className="space-y-3 pt-3 border-t-2 border-dashed border-plum/20">
                     <div className="flex flex-wrap gap-1.5">
                       {sol.stack.map((st, i) => (
                         <span
                           key={i}
-                          className="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-2 text-faint border border-line"
+                          className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-mint-soft text-ink border border-plum/30"
                         >
                           {st}
                         </span>
@@ -253,17 +249,17 @@ export function ProjectsPage() {
                     <div className="flex items-center gap-2">
                       <Link
                         to={`/contact?subject=${encodeURIComponent(`Inquiry for ${sol.code}: ${sol.title}`)}`}
-                        className="btn-tactile inline-flex items-center justify-between flex-1 p-2.5 rounded-xl bg-surface-2 hover:bg-surface-3 border border-line text-xs font-mono text-ink group/btn transition-colors"
+                        className="pop-btn pop-btn-white flex-1 !justify-between px-3 py-2 text-xs group/btn"
                       >
-                        <span className="text-accent-text font-medium">Architecture Specs</span>
-                        <ArrowRight className="w-3.5 h-3.5 text-faint group-hover/btn:translate-x-1 group-hover/btn:text-ink transition-all" />
+                        <span>Ask about this system</span>
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-1" />
                       </Link>
 
                       <a
                         href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(`Hi Nexford Digital team, I'd like a quote & timeline for ${sol.code}: ${sol.title}.`)}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="btn-tactile p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-xs"
+                        className="pop-btn pop-btn-green p-2.5"
                         title="Inquire directly on WhatsApp"
                       >
                         <MessageCircle className="w-4 h-4 fill-current" />
@@ -277,26 +273,26 @@ export function ProjectsPage() {
         )}
 
         {/* Custom Engineering Callout Banner */}
-        <section className="p-8 sm:p-10 rounded-2xl surface border border-accent/30 bg-gradient-to-r from-surface-1 to-surface-2 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <CrosshairGroup />
-          <div className="space-y-2 max-w-xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-accent-text uppercase">
+        <section className="relative overflow-hidden rounded-[22px] bg-sun pop-lg p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="dots absolute inset-0 opacity-50 pointer-events-none" aria-hidden="true" />
+          <div className="relative space-y-2 max-w-xl">
+            <div className="inline-flex items-center gap-2 text-xs font-jakarta font-extrabold text-ink uppercase">
               <ShieldCheck className="w-4 h-4" />
               <span>Need a specialized proprietary system?</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-semibold text-ink">
+            <h3 className="font-display text-xl sm:text-2xl font-semibold text-ink">
               We engineer custom software for any complex business workflow.
             </h3>
-            <p className="text-xs sm:text-sm text-muted">
-              Whether you need automated GST compliance, custom hardware IoT telemetry, or a multi-tenant SaaS engine, Nexford Digital delivers end-to-end within weeks.
+            <p className="text-xs sm:text-sm text-ink/75">
+              Whether you need automated GST compliance, IoT telemetry or a multi-tenant SaaS engine, we scope it in writing, quote it and build it in milestones you can see.
             </p>
           </div>
 
           <Link
             to="/contact"
-            className="px-6 py-3 rounded-xl bg-accent text-white font-mono text-xs font-semibold hover:bg-accent/90 transition-colors shadow-lg shadow-accent/25 shrink-0"
+            className="relative pop-btn pop-btn-ink px-6 py-3 text-sm shrink-0"
           >
-            Consult Engineering Team
+            Discuss your system
           </Link>
         </section>
       </div>
