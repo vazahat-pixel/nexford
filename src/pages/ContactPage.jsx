@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { Mail, Copy, Check, Phone, MessageCircle, ArrowUpRight, Send } from 'lucide-react';
+import { Model3D } from '@/components/three/Model3D';
 import { site, founder } from '@/content/site.config';
 import { copyText, cn } from '@/lib/utils';
 import { FounderChip } from '@/components/brand/Founder';
@@ -86,7 +87,10 @@ export function ContactPage() {
               </h1>
               <p className="text-sm sm:text-base text-ink/70 max-w-xl">No sales team in between. Message, call or email, or fill the short form below and it opens in WhatsApp ready to send.</p>
             </div>
-            <FounderChip />
+            <div className="flex sm:flex-col items-center gap-2 shrink-0">
+              <Model3D name="chat" className="w-32 h-32 sm:w-56 sm:h-44" />
+              <FounderChip />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">

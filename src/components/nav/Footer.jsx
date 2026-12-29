@@ -4,6 +4,7 @@ import { ArrowUp, MessageCircle, Phone, Mail, ShieldCheck, ArrowRight } from 'lu
 import { site, founder } from '@/content/site.config';
 import { apps } from '@/content/apps';
 import { software } from '@/content/software';
+import { Model3D } from '@/components/three/Model3D';
 import { FounderMonogram } from '@/components/brand/Founder';
 import { scrollToTop } from '@/lib/lenis';
 
@@ -49,7 +50,8 @@ export function Footer() {
       <div className="shell relative py-12 sm:py-14">
         {/* Call-to-action strip */}
         <div className="on-light rounded-[22px] bg-sun text-ink border-2 border-white shadow-[6px_6px_0_0_rgb(var(--accent-rgb))] p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div>
+          <Model3D name="rocket" className="hidden lg:block w-32 h-36 -my-10 shrink-0" />
+          <div className="flex-1">
             <div className="font-display font-semibold text-2xl sm:text-3xl tracking-tight leading-tight">Got an app idea? Let’s build it.</div>
             <p className="text-sm text-ink/75 mt-1">Message {first} directly. You get a reply from the person who builds it.</p>
           </div>

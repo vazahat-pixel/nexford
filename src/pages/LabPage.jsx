@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Sparkles, Move, Eye, Layers, RefreshCw } from 'lucide-react';
+import { Model3D } from '@/components/three/Model3D';
 import { site } from '@/content/site.config';
-import { HeroScene } from '@/components/three/HeroScene';
 import { CrosshairGroup } from '@/components/ui/Crosshair';
 
 export function LabPage() {
@@ -20,7 +20,8 @@ export function LabPage() {
       </Helmet>
 
       <div className="shell pt-12 sm:pt-16 pb-24 space-y-12 max-w-5xl">
-        <div className="space-y-3">
+        <div className="relative sm:pr-56 space-y-3">
+          <Model3D name="gears" className="h-40 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2 sm:h-52 sm:w-52 !mt-0" />
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/25 text-xs font-mono text-accent-text">
             <span>EXPERIMENTAL SANDBOX</span>
           </div>
@@ -38,21 +39,21 @@ export function LabPage() {
           <div className="flex items-center justify-between border-b border-line pb-4">
             <div>
               <span className="text-xs font-mono text-accent-text uppercase">Experiment 01</span>
-              <h2 className="text-xl font-semibold text-ink">Three.js Dynamic Topology Engine</h2>
+              <h2 className="text-xl font-semibold text-ink">Toon 3D models, drawn in code</h2>
             </div>
             <span className="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20">
-              Interactive 60FPS
+              Interactive
             </span>
           </div>
 
           <p className="text-sm text-muted">
-            Procedurally distributed floating vector nodes with ambient float physics and wireframe geometry rendered using WebGL / React Three Fiber.
+            Every model on this site is built from simple shapes in Three.js with an ink outline shader. Scroll the page to turn it, move the pointer to lean it.
           </p>
 
-          <div className="h-[360px] rounded-xl border border-line bg-[#08080A] overflow-hidden relative">
-            <HeroScene className="w-full h-full" />
+          <div className="h-[360px] rounded-xl border border-line bg-lilac overflow-hidden relative">
+            <Model3D name="burger" className="w-full h-full" />
             <div className="absolute bottom-3 left-3 text-[11px] font-mono text-faint bg-surface-1/80 px-2 py-1 rounded border border-line">
-              Vector Nodes: 30 • Geometry: BoxWireframe • Delta Sync: Active
+              Three.js · toon shading · ink outline
             </div>
           </div>
         </section>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Code2, Server, Database, Cloud, ShieldCheck, Cpu, ArrowRight } from 'lucide-react';
+import { Model3D } from '@/components/three/Model3D';
 import { site } from '@/content/site.config';
 import { Tag } from '@/components/ui/Tag';
 import { CrosshairGroup } from '@/components/ui/Crosshair';
@@ -79,7 +80,8 @@ export function SkillsPage() {
       </Helmet>
 
       <div className="shell pt-12 sm:pt-16 pb-24 space-y-12 max-w-5xl">
-        <div className="space-y-3">
+        <div className="relative sm:pr-56 space-y-3">
+          <Model3D name="gears" className="h-40 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2 sm:h-52 sm:w-52 !mt-0" />
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/25 text-xs font-mono text-accent-text">
             <span>TECHNICAL CAPABILITIES</span>
           </div>

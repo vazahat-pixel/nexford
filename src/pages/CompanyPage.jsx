@@ -6,6 +6,7 @@ import { site } from '@/content/site.config';
 import { companyDetails, documents, engagementTerms, clientRegions, showPending } from '@/content/company';
 import { FounderSection } from '@/components/brand/Founder';
 import { Hl, PopHead } from '@/components/ui/Pop';
+import { Model3D } from '@/components/three/Model3D';
 import { cn } from '@/lib/utils';
 
 const REGION_ICON = { local: MapPin, india: Building2, global: Globe2 };
@@ -70,6 +71,7 @@ export function CompanyPage() {
         <div className="dots absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true" />
         <span className="bob-slow absolute -right-10 top-10 w-40 h-40 rounded-full bg-mint border-2 border-plum pointer-events-none hidden md:block" aria-hidden="true" />
         <span className="bob absolute right-[18%] bottom-6 w-14 h-14 rounded-[12px] bg-sun border-2 border-plum rotate-12 pointer-events-none hidden lg:block" aria-hidden="true" />
+        <Model3D name="tower" className="absolute right-[4%] top-3 bottom-3 w-[300px] hidden xl:block" />
         <div className="shell relative pt-10 sm:pt-12 pb-10 max-w-4xl space-y-4">
           <span className="pop-kicker"><ShieldCheck className="w-3.5 h-3.5" /> Company, compliance and trust</span>
           <h1 className="font-display text-[2.2rem] sm:text-5xl lg:text-[3.2rem] font-semibold tracking-tight leading-[1.1] text-ink">

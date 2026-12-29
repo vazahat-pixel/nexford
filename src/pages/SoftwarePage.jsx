@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Monitor, Database, Globe2, Radio } from 'lucide-react';
 import { software, SOFTWARE_CATEGORIES } from '@/content/software';
+import { Model3D } from '@/components/three/Model3D';
 import { site } from '@/content/site.config';
 import { SoftwareCard } from '@/components/products/ProductCards';
 import { FounderChip } from '@/components/brand/Founder';
@@ -44,10 +45,13 @@ export function SoftwarePage() {
             </p>
             <FounderChip />
           </motion.div>
-          <div className="lg:col-span-5 grid grid-cols-3 gap-3">
+          <div className="lg:col-span-5">
+            <Model3D name="laptop" className="h-44 sm:h-56 lg:h-64" />
+            <div className="grid grid-cols-3 gap-3">
             <StatSticker icon={Monitor} value={software.length} label="web systems" className="bg-white" />
             <StatSticker icon={Database} value={SOFTWARE_CATEGORIES.length} label="categories" className="bg-sun-soft" tilt />
             <StatSticker icon={Globe2} value="3" label="markets" className="bg-mint-soft" />
+            </div>
           </div>
         </div>
       </section>

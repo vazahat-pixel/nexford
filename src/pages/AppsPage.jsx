@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Smartphone, Apple, Layers, Radio } from 'lucide-react';
 import { apps, APP_CATEGORIES } from '@/content/apps';
+import { Model3D } from '@/components/three/Model3D';
 import { site } from '@/content/site.config';
 import { AppCard } from '@/components/products/ProductCards';
 import { FounderChip } from '@/components/brand/Founder';
@@ -46,11 +47,14 @@ export function AppsPage() {
             <FounderChip />
           </motion.div>
 
-          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div className="lg:col-span-5">
+            <Model3D name="phone" className="h-44 sm:h-56 lg:h-64" />
+            <div className="grid grid-cols-2 gap-3">
             <StatSticker icon={Smartphone} value={apps.length} label="mobile apps" className="bg-white" />
             <StatSticker icon={Layers} value={panels} label="connected panels" className="bg-mint-soft" tilt />
             <StatSticker icon={Apple} value="2" label="Android + iOS" className="bg-lilac" />
             <StatSticker icon={Radio} value={APP_CATEGORIES.length} label="industries" className="bg-peach" />
+            </div>
           </div>
         </div>
       </section>

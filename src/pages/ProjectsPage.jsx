@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Search, Filter, FolderGit2, CheckCircle2, Layers, Cpu, ArrowRight, Sparkles, Clock, ShieldCheck, MessageCircle } from 'lucide-react';
 import { projects } from '@/content/projects';
 import { customSolutions, solutionCategories } from '@/content/customSolutions';
+import { Model3D } from '@/components/three/Model3D';
 import { site } from '@/content/site.config';
 import { ProjectCard } from '@/components/projects/ProjectCard';
 import { Hl } from '@/components/ui/Pop';
@@ -68,6 +69,7 @@ export function ProjectsPage() {
         <div className="dots absolute inset-0 opacity-60 pointer-events-none" aria-hidden="true" />
         <span className="bob-slow absolute -right-8 top-8 w-36 h-36 rounded-full bg-accent border-2 border-plum pointer-events-none hidden md:block" aria-hidden="true" />
         <span className="spin-slow absolute right-[20%] bottom-6 w-12 h-12 rounded-[10px] bg-grape border-2 border-plum pointer-events-none hidden lg:block" aria-hidden="true" />
+        <Model3D name="stack" className="absolute right-[4%] top-4 bottom-4 w-[300px] hidden lg:block" />
         <div className="shell relative pt-10 sm:pt-12 pb-10 space-y-4 max-w-3xl">
           <div className="pop-kicker">Systems portfolio</div>
           <h1 className="font-display text-[2.3rem] sm:text-5xl lg:text-[3.3rem] font-semibold tracking-tight leading-[1.08] text-ink">

@@ -12,6 +12,7 @@ import {
   GitBranch,
   Sparkles,
 } from 'lucide-react';
+import { Model3D } from '@/components/three/Model3D';
 import { site } from '@/content/site.config';
 import { FlowDiagram } from '@/components/diagrams/FlowDiagram';
 import { CrosshairGroup } from '@/components/ui/Crosshair';
@@ -125,7 +126,8 @@ export function SystemsPage() {
 
       <div className="shell pt-12 sm:pt-16 pb-24 space-y-12">
         {/* Header */}
-        <div className="space-y-3 max-w-2xl">
+        <div className="relative sm:pr-56 space-y-3 max-w-2xl">
+          <Model3D name="stack" className="h-40 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2 sm:h-52 sm:w-52 !mt-0" />
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-accent-2/10 border border-accent-2/25 text-xs font-mono text-accent-2">
             <span>SYSTEMS ARCHITECTURE SHOWROOM</span>
           </div>

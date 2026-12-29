@@ -352,7 +352,7 @@
   @keyframes scribble-draw { to { stroke-dashoffset: 0; } }
 
   /* Colour bands with a slanted top edge */
-  .band { position: relative; isolation: isolate; }
+  .band { position: relative; isolation: isolate; overflow-x: clip; }
   .band-slant { clip-path: polygon(0 var(--slant, 48px), 100% 0, 100% 100%, 0 100%); padding-top: calc(var(--slant, 48px) + 2.5rem); margin-top: calc(var(--slant, 48px) * -1); }
   .band-slant-r { clip-path: polygon(0 0, 100% var(--slant, 48px), 100% 100%, 0 100%); padding-top: calc(var(--slant, 48px) + 2.5rem); margin-top: calc(var(--slant, 48px) * -1); }
   .dots { background-image: radial-gradient(rgb(var(--text-rgb) / 0.12) 1.2px, transparent 1.3px); background-size: 20px 20px; }
@@ -674,3 +674,47 @@ html.lenis, html.lenis body { height: auto; }
 /* Horizontal chip rows that scroll on small screens without a visible scrollbar. */
 .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ---------------------------------------------------------------- */
+/* 3D: scroll city overlay                                           */
+/* ---------------------------------------------------------------- */
+.city-card { --from: translate3d(0, 60px, 0); perspective: 1200px; }
+.city-card > * { transition: opacity 0.35s ease, transform 0.7s var(--ease-pop); transform-origin: 50% 100%; }
+.city-card[data-show='false'] { pointer-events: none; }
+.city-card[data-show='false'] > * { opacity: 0; transform: var(--from) rotateX(-32deg) scale(0.86); transition-timing-function: ease, ease-in; transition-duration: 0.25s, 0.3s; }
+.city-phone { filter: drop-shadow(5px 6px 0 rgba(28, 20, 36, 0.9)); }
+.city-intro > * { transition: opacity 0.4s ease, transform 0.6s var(--ease-out); }
+.city-intro[data-show='false'] > * { opacity: 0; transform: translate3d(-40px, -24px, 0); }
+@media (min-width: 1024px) {
+  .city-card-l { --from: translate3d(-120px, 0, 0) rotateY(48deg); }
+  .city-card-r { --from: translate3d(120px, 0, 0) rotateY(-48deg); }
+}
+
+/* Cards swing up out of the page as you scroll to them (scroll-linked, no JS).
+   Browsers without scroll timelines simply show them in place. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main .pop-hover, main .surface, main [data-rise] {
+      animation: rise-3d linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+      transform-origin: 50% 0%;
+    }
+  }
+}
+@keyframes rise-3d {
+  from { transform: perspective(900px) translate3d(0, 70px, -160px) rotateX(-38deg); }
+  to { transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg); }
+}
+
+/* Product demos turn in space while the page scrolls past them. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .turn-3d { animation: turn-3d linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+  }
+}
+@keyframes turn-3d {
+  from { transform: perspective(1100px) rotateY(-16deg) rotateX(5deg); }
+  50% { transform: perspective(1100px) rotateY(4deg) rotateX(0deg); }
+  to { transform: perspective(1100px) rotateY(20deg) rotateX(-4deg); }
+}

@@ -6,6 +6,7 @@ import { Footer } from '@/components/nav/Footer';
 import { CommandPalette } from '@/components/nav/CommandPalette';
 import { QuickContactBar } from '@/components/nav/QuickContactBar';
 import { ClickEffects, RouteProgress, PageFallback } from '@/components/ui/Feedback';
+import { Tilt3D } from '@/components/three/Tilt3D';
 import { HomePage } from '@/pages/HomePage';
 
 // Every page except Home is split into its own chunk, so the first load stays
@@ -69,6 +70,7 @@ export default function App() {
       <a href="#main-content" className="skip-link">Skip to main content</a>
       <RouteProgress />
       <ClickEffects />
+      <Tilt3D />
       <Navbar onOpenPalette={() => setPaletteOpen(true)} />
 
       <main id="main-content" className="flex-1 pt-[var(--nav-h)] relative z-10">

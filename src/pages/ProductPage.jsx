@@ -11,6 +11,7 @@ import { AppCard, SoftwareCard } from '@/components/products/ProductCards';
 import { FounderChip, FounderMonogram, whatsappLink } from '@/components/brand/Founder';
 import { Hl, PopHead } from '@/components/ui/Pop';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { Model3D } from '@/components/three/Model3D';
 import { cn } from '@/lib/utils';
 
 const PANEL_ICONS = [Smartphone, Truck, LayoutDashboard, Users];
@@ -58,6 +59,8 @@ function Chapters({ product, clip }) {
 function Tag({ children }) {
   return <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border-2 border-plum text-[11px] font-jakarta font-bold text-ink">{children}</span>;
 }
+
+const MODEL = { mobility: 'taxi', logistics: 'truck', grocery: 'basket', food: 'burger', shopping: 'parcel', services: 'wrench', health: 'heart', payments: 'coins', education: 'cap', business: 'laptop', travel: 'bed' };
 
 export function ProductPage({ kind }) {
   const { slug } = useParams();
@@ -122,15 +125,21 @@ export function ProductPage({ kind }) {
 
             {isWeb ? (
               <div ref={clip.ref} className="grid lg:grid-cols-[1fr_260px] gap-8 items-start">
-                <div className="rounded-[20px] border-2 border-plum bg-white p-2 sm:p-3 shadow-pop-lg">
+                <div className="rounded-[20px] border-2 border-plum bg-white p-2 sm:p-3 shadow-pop-lg turn-3d">
                   <WebDemo app={product} clip={clip} eager tone="light" captionClassName="px-1 pb-1" />
                 </div>
-                <Chapters product={product} clip={clip} />
+                <div>
+                  <Model3D key={product.slug} name="laptop" className="h-40 mb-3 hidden lg:block" />
+                  <Chapters product={product} clip={clip} />
+                </div>
               </div>
             ) : (
               <div ref={clip.ref} className="lg:col-span-7 grid sm:grid-cols-[minmax(0,270px)_1fr] gap-6 items-center">
-                <div className="w-full max-w-[270px] mx-auto"><PhoneDemo app={product} clip={clip} eager tone="light" frameClassName="drop-shadow-[7px_8px_0_rgba(28,20,36,0.9)]" captionClassName="rounded-[14px] bg-white border-2 border-plum px-3 py-2.5 shadow-pop-sm" /></div>
-                <Chapters product={product} clip={clip} />
+                <div className="w-full max-w-[270px] mx-auto turn-3d"><PhoneDemo app={product} clip={clip} eager tone="light" frameClassName="drop-shadow-[7px_8px_0_rgba(28,20,36,0.9)]" captionClassName="rounded-[14px] bg-white border-2 border-plum px-3 py-2.5 shadow-pop-sm" /></div>
+                <div>
+                  <Model3D key={product.slug} name={MODEL[product.category] || 'phone'} className="h-44 mb-3 hidden sm:block" />
+                  <Chapters product={product} clip={clip} />
+                </div>
               </div>
             )}
           </div>

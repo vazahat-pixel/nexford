@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion, useReducedMotion } from 'framer-motion';
@@ -15,6 +15,8 @@ import { AppCard } from '@/components/products/ProductCards';
 import { FounderChip, FounderSection, whatsappLink } from '@/components/brand/Founder';
 import { AnimatedCounter } from '@/components/motion/AnimatedCounter';
 import { Hl, WordsReveal, Confetti, PopHead } from '@/components/ui/Pop';
+import { ScrollCity } from '@/components/three/ScrollCity';
+import { detectWebGL, isLowPowerDevice } from '@/hooks/useWebGLSupport';
 import { cn } from '@/lib/utils';
 
 const ease = [0.16, 1, 0.3, 1];
@@ -197,13 +199,13 @@ function StatsBand() {
         {STATS.map(({ v, l, I, cls, raised }, k) => (
           <motion.div
             key={l}
-            initial={{ opacity: 0, scale: 0.85 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, rotateY: -80, transformPerspective: 700 }}
+            whileInView={{ opacity: 1, rotateY: 0, transformPerspective: 700 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ type: 'spring', stiffness: 380, damping: 20, delay: k * 0.07 }}
             className={cn('relative', k === STATS.length - 1 && 'col-span-2 md:col-span-1')}
           >
-            <div className={cn('relative rounded-[18px] pop p-4 text-center wiggle', cls, raised && 'md:-rotate-2 md:shadow-pop-lg')}>
+            <div data-tilt className={cn('relative rounded-[18px] pop p-4 text-center', cls, raised && 'md:-rotate-2 md:shadow-pop-lg')}>
               <Confetti count={10} spread={95} />
               <span className="mx-auto w-11 h-11 rounded-full bg-white border-2 border-plum flex items-center justify-center"><I className="w-5 h-5 text-ink" /></span>
               <div className="mt-2 font-jakarta font-extrabold text-[1.9rem] leading-none text-ink tabular-nums">{v()}</div>
@@ -330,7 +332,7 @@ function SoftwareShowcase() {
               );
             })}
           </div>
-          <div ref={clip.ref} className="lg:col-span-8 relative rounded-[22px] border-2 border-white bg-white/[0.06] p-3 sm:p-5 shadow-[6px_6px_0_0_rgb(var(--sun-rgb))]">
+          <div ref={clip.ref} data-rise data-tilt className="lg:col-span-8 relative rounded-[22px] border-2 border-white bg-white/[0.06] p-3 sm:p-5 shadow-[6px_6px_0_0_rgb(var(--sun-rgb))]">
             <motion.div key={item.slug} initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.35 }}>
               <WebDemo app={item} clip={clip} caption={false} />
             </motion.div>
@@ -364,8 +366,9 @@ function Process() {
           {PROCESS.map(([I, t, b], k) => (
             <motion.div
               key={t}
-              initial={{ opacity: 0, y: 30, rotate: k % 2 ? 4 : -4 }}
-              whileInView={{ opacity: 1, y: 0, rotate: k % 2 ? 1.2 : -1.2 }}
+              initial={{ opacity: 0, y: 40, rotateX: -75, rotate: k % 2 ? 4 : -4, transformPerspective: 800 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0, rotate: k % 2 ? 1.2 : -1.2, transformPerspective: 800 }}
+              whileHover={{ rotateY: 14, rotateX: 8, scale: 1.04 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.1 + k * 0.1 }}
               className="relative rounded-[18px] bg-white text-ink pop p-4 space-y-2.5"
@@ -488,13 +491,17 @@ function TrustBand() {
 }
 
 export function HomePage() {
+  const reduce = useReducedMotion();
+  // The flat hero stays as the fallback for devices that cannot run the 3D city.
+  const [can3d, setCan3d] = useState(() => !isLowPowerDevice() && detectWebGL());
+  const fail3d = useCallback(() => setCan3d(false), []);
   return (
     <>
       <Helmet>
         <title>{`${site.name} | ${site.tagline} · founded by ${founder.name}`}</title>
         <meta name="description" content={site.positioning} />
       </Helmet>
-      <Hero />
+      {can3d && !reduce ? <ScrollCity onFail={fail3d} /> : <Hero />}
       <StatsBand />
       <Ribbons />
       <AppsShowcase />
